@@ -348,24 +348,58 @@
   <section id="projects" class="max-w-7xl mx-auto px-5 py-24">
     <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
       <div>
-        <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Web Development</h2>
+        <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Website</h2>
       </div>
       <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
 
-      <!-- 1. Persis PPDB -->
-      <a href="https://mapersiskudang.sch.id/client/user/landingPage" class="group block cursor-pointer">
+   <!-- 1. CustomApp 3D Furniture -->
+      <div class="group cursor-default">
+        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
+          <img src="./image & icon/custom.png" alt="CustomApp Furniture" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent"></div>
+
+          <a
+            href="./jurnal debbi.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="absolute bottom-5 right-5 z-10 inline-flex items-center gap-2 bg-brand text-dark px-4 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg hover:scale-105 transition-transform active:scale-95"
+          >
+            Baca Dokumentasi
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="px-2">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] font-black tracking-widest uppercase text-yellow-400 bg-yellow-400/10 px-4 py-1.5 rounded-full border border-yellow-400/20">Three.js</span>
+            <span class="text-[10px] font-black tracking-widest uppercase text-orange-400 bg-orange-400/10 px-4 py-1.5 rounded-full border border-orange-400/20">Blender</span>
+            <span class="text-[10px] font-black tracking-widest uppercase text-green-500 bg-green-500/10 px-4 py-1.5 rounded-full border border-green-500/20">Node.js</span>
+            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Prisma ORM</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">3D Furniture Customizer</h3>
+          <div class="flex flex-col items-start">
+            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
+              Aplikasi web 3D interaktif yang dibuat untuk Debbi Meubel Garut agar pengguna dapat menyesuaikan produk furnitur secara real-time. Saya mengerjakan seluruh proses pengembangan termasuk pembuatan model 3D di Blender dan perenderan dengan Three.js. Pengguna dapat mengubah ukuran, mengatur konfigurasi rak (kosong, laci tarik, atau sekat), memasang gantungan, dan menyesuaikan mekanisme pintu (kiri, kanan, atau tarik). Sisi klien menggunakan HTML, CSS, JavaScript, dan Tailwind, sedangkan server berjalan dengan Node.js dan Express.
+            </p>
+            <button onclick="toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors cursor-pointer">
+              Baca selengkapnya &darr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Persis PPDB -->
+    <div class="group cursor-default">
         <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
           <img src="./image & icon/ppdb.png" alt="Persis PPDB" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
           <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
-          <div class="absolute bottom-4 right-6 bg-brand text-dark p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity translate-y-4 group-hover:translate-y-0 duration-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </div>
         </div>
+       
         <div class="px-2">
           <div class="flex flex-wrap gap-2 mb-4">
             <span class="text-[10px] font-black tracking-widest uppercase text-white bg-white/10 px-4 py-1.5 rounded-full border border-white/20">Next.js</span>
@@ -384,37 +418,8 @@
           </div>
         </div>
       </a>
-
-      <!-- 2. CustomApp 3D Furniture -->
-      <a href="https://custom-furniture-apps.vercel.app/landingpage.html" class="group block cursor-pointer">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-          <img src="./image & icon/custom.png" alt="CustomApp Furniture" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
-          <div class="absolute bottom-4 right-6 bg-brand text-dark p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity translate-y-4 group-hover:translate-y-0 duration-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </div>
-        </div>
-        <div class="px-2">
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[10px] font-black tracking-widest uppercase text-yellow-400 bg-yellow-400/10 px-4 py-1.5 rounded-full border border-yellow-400/20">Three.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-orange-400 bg-orange-400/10 px-4 py-1.5 rounded-full border border-orange-400/20">Blender</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-green-500 bg-green-500/10 px-4 py-1.5 rounded-full border border-green-500/20">Node.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Prisma ORM</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">3D Furniture Customizer</h3>
-          <div class="flex flex-col items-start">
-            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
-              Aplikasi web 3D interaktif yang dibuat untuk Debbi Meubel Garut agar pengguna dapat menyesuaikan produk furnitur secara real-time. Saya mengerjakan seluruh proses pengembangan termasuk pembuatan model 3D di Blender dan perenderan dengan Three.js. Pengguna dapat mengubah ukuran, mengatur konfigurasi rak (kosong, laci tarik, atau sekat), memasang gantungan, dan menyesuaikan mekanisme pintu (kiri, kanan, atau tarik). Sisi klien menggunakan HTML, CSS, JavaScript, dan Tailwind, sedangkan server berjalan dengan Node.js dan Express.
-            </p>
-            <button onclick="event.preventDefault(); toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors">
-              Baca selengkapnya &darr;
-            </button>
-          </div>
-        </div>
-      </a>
-
+    </div>
+     
       <!-- 3. WGS Leave Management -->
       <div class="group cursor-default">
         <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
@@ -466,66 +471,68 @@
     </div>
   </section>
 
- <!-- ============================== PROYEK SAINS DATA ============================== -->
-  <section id="data-science" class="max-w-7xl mx-auto px-5 py-24">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-      <div>
-        <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Sains Data</h2>
-        <p class="text-gray-400 text-sm">Eksplorasi data, pemodelan prediktif, dan visualisasi analitik.</p>
-      </div>
-      <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
+<!-- ============================== PROYEK SAINS DATA ============================== -->
+<section id="data-science" class="max-w-7xl mx-auto px-5 py-24">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+    <div>
+      <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Sains Data</h2>
+      <p class="text-gray-400 text-sm">Eksplorasi data, pemodelan prediktif, dan visualisasi analitik.</p>
     </div>
+    <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
+  </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+  <id="dataScienceProjects" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
 
-      <!-- 1. Prediksi Hasil Produksi Padi di India -->
-      <div class="glass rounded-[2rem] p-5 flex flex-col justify-between group hover:border-brand/40 transition-all duration-300">
-        <div>
-          <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-900 mb-5 aspect-video shadow-xl border border-white/5">
-            <img
-              src="./image & icon/logo india.png"
-              alt="Prediksi Hasil Produksi Padi di India"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            >
-            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
-          </div>
+    <!-- 1. Prediksi Hasil Produksi Padi di India -->
+    <div class="group cursor-default">
+      <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
+        <img
+          src="./image & icon/logo india.png"
+          alt="Prediksi Hasil Produksi Padi di India"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        >
 
-          <div class="px-1">
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">Regresi Linear Sederhana</span>
-              <span class="text-[10px] font-black tracking-widest uppercase text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full border border-blue-400/20">CRISP-DM</span>
-              <span class="text-[10px] font-black tracking-widest uppercase text-purple-400 bg-purple-400/10 px-3 py-1 rounded-full border border-purple-400/20">R² = 0,987</span>
-            </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent"></div>
 
-            <h3 class="text-xl md:text-2xl font-bold mb-2.5 text-white group-hover:text-brand transition-colors">
-              Prediksi Hasil Produksi Padi di India
-            </h3>
+        <button
+          type="button"
+          onclick="openPptModal()"
+          class="absolute bottom-5 right-5 z-10 inline-flex items-center gap-2 bg-brand text-dark px-4 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg hover:scale-105 transition-transform active:scale-95"
+        >
+          Selengkapnya
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </button>
+      </div>
 
-            <!-- Area teks panjang yang bisa di-scroll -->
-            <div class="h-28 overflow-y-auto pr-2 rounded-xl bg-white/[0.02] border border-white/5 p-3 mb-4">
-              <p class="text-gray-400 leading-relaxed text-xs md:text-sm">
-                Proyek ini bertujuan memprediksi hasil produksi padi di India menggunakan algoritma Regresi Linear Sederhana. Dataset yang digunakan berasal dari India Agriculture Crop Production Dataset (Kaggle) dengan fokus pada komoditas padi periode 2010–2015 sebanyak 4.160 data, menggunakan variabel Area (luas lahan) sebagai variabel independen dan Production (hasil produksi) sebagai variabel dependen. Data diproses melalui tahap data preparation seperti pengecekan missing value, log transform untuk mengurangi outlier, dan normalisasi Min-Max. Model regresi kemudian dibangun dengan pembagian 80% data latih dan 20% data uji, serta dievaluasi menggunakan MSE, RMSE, MAE, dan R². Hasil evaluasi menunjukkan akurasi model sangat baik dengan R² sebesar 0,987, yang menandakan bahwa luas lahan sangat berpengaruh terhadap produksi padi. Model ini kemudian digunakan untuk memprediksi produksi padi lima tahun ke depan, dan diimplementasikan dalam dashboard interaktif menggunakan Streamlit untuk membantu FAO India dalam pengambilan keputusan terkait kebijakan pertanian dan ketahanan pangan.
-              </p>
-            </div>
-          </div>
+      <div class="px-2">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-4 py-1.5 rounded-full border border-brand/20">Regresi Linear Sederhana</span>
+          <span class="text-[10px] font-black tracking-widest uppercase text-blue-400 bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">CRISP-DM</span>
+          <span class="text-[10px] font-black tracking-widest uppercase text-purple-400 bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">R² = 0,987</span>
         </div>
 
-        <div class="px-1">
+        <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">
+          Prediksi Hasil Produksi Padi di India
+        </h3>
+
+        <div class="flex flex-col items-start">
+          <p class="data-description text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
+            Proyek ini bertujuan memprediksi hasil produksi padi di India menggunakan algoritma Regresi Linear Sederhana. Dataset yang digunakan berasal dari India Agriculture Crop Production Dataset (Kaggle) dengan fokus pada komoditas padi periode 2010–2015 sebanyak 4.160 data, menggunakan variabel Area (luas lahan) sebagai variabel independen dan Production (hasil produksi) sebagai variabel dependen. Data diproses melalui tahap data preparation seperti pengecekan missing value, log transform untuk mengurangi outlier, dan normalisasi Min-Max. Model regresi kemudian dibangun dengan pembagian 80% data latih dan 20% data uji, serta dievaluasi menggunakan MSE, RMSE, MAE, dan R². Hasil evaluasi menunjukkan akurasi model sangat baik dengan R² sebesar 0,987, yang menandakan bahwa luas lahan sangat berpengaruh terhadap produksi padi. Model ini kemudian digunakan untuk memprediksi produksi padi lima tahun ke depan, dan diimplementasikan dalam dashboard interaktif menggunakan Streamlit untuk membantu FAO India dalam pengambilan keputusan terkait kebijakan pertanian dan ketahanan pangan.
+          </p>
+
           <button
             type="button"
-            onclick="openPptModal()"
-            class="inline-flex items-center gap-2.5 bg-brand text-dark px-5 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest hover:scale-105 transition-transform active:scale-95 cursor-pointer"
+            onclick="toggleReadMore(this)"
+            class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors cursor-pointer"
           >
-            View Detail
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            Baca selengkapnya &darr;
           </button>
         </div>
       </div>
-
     </div>
-  </section>
+  </section>    
 
   <!-- ============================== MODAL PPT SAINS DATA ============================== -->
   <div
