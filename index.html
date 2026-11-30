@@ -5,7 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Natha Widya | Frontend Developer</title>
+  <meta name="description" content="Portofolio Natha Widya Putra Nugraha — Frontend Developer & mahasiswa Teknik Informatika UNIKOM.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -22,44 +25,124 @@
     }
   </script>
 
+  <style type="text/tailwindcss">
+    @layer components {
+      /* Label kecil di atas judul section */
+      .eyebrow {
+        @apply inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.25em] uppercase text-brand;
+      }
+      .eyebrow::before {
+        content: "";
+        @apply w-6 h-px bg-brand;
+      }
+      .section-title {
+        @apply text-3xl md:text-4xl font-extrabold tracking-tight text-white mt-3;
+      }
+      .section-desc {
+        @apply text-gray-400 text-sm md:text-base mt-3 max-w-xl;
+      }
+      /* Tag teknologi */
+      .tag {
+        @apply text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border;
+      }
+      .logo-box {
+        @apply w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0;
+      }
+      .btn-brand {
+        @apply inline-flex items-center gap-2 bg-brand text-dark px-4 py-2.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest shadow-lg shadow-brand/20 hover:scale-105 active:scale-95 transition-transform;
+      }
+      .read-more {
+        @apply text-xs text-brand mt-3 font-bold uppercase tracking-widest hover:text-white transition-colors cursor-pointer;
+      }
+    }
+  </style>
+
   <style>
     body {
       background-color: #0a0f0d;
       color: #e2e8f0;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Gaya kartu frosted-glass yang digunakan di seluruh halaman */
     .glass {
       background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .text-gradient {
       background: linear-gradient(to right, #00ff88, #60efff);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Animasi akordeon untuk daftar pengalaman "Perjalanan Saya" */
+    /* Pola grid halus di latar belakang hero */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+    }
+
+    /* Animasi akordeon untuk daftar pengalaman */
     .experience-content {
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
     }
 
-    .active .experience-content {
-      max-height: 500px;
+    .experience-content > div {
+      overflow: hidden;
+    }
+
+    .experience-item.active .experience-content {
+      grid-template-rows: 1fr;
       opacity: 1;
-      padding-top: 1.5rem;
     }
 
-    .active .dropdown-arrow {
+    .experience-item.active .dropdown-arrow {
       transform: rotate(180deg);
+      color: #00ff88;
+      border-color: rgba(0, 255, 136, 0.3);
+    }
+
+    .experience-item.active.glass {
+      border-color: rgba(0, 255, 136, 0.2);
+    }
+
+    /* Animasi muncul saat di-scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Link navbar aktif */
+    .nav-link.active {
       color: #00ff88;
     }
 
-    .active.glass {
-      border-color: rgba(0, 255, 136, 0.2);
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f0d; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 136, 0.4); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -67,99 +150,123 @@
 <body class="selection:bg-brand/30 selection:text-brand">
 
   <!-- ============================== NAVBAR ============================== -->
-  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
-    <div class="glass rounded-full px-6 py-3 flex justify-between items-center shadow-2xl">
-      <span class="font-bold tracking-tighter text-xl">NATHA<span class="text-brand">.</span></span>
+  <nav class="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-5xl">
+    <div class="glass bg-dark/60 rounded-full pl-6 pr-2 py-2 flex justify-between items-center shadow-2xl shadow-black/40">
+      <a href="#" class="font-extrabold tracking-tighter text-xl">NATHA<span class="text-brand">.</span></a>
 
-      <ul class="hidden md:flex items-center gap-7 text-xs font-bold tracking-widest uppercase">
-        <li><a href="#experience" class="hover:text-brand transition-colors">Pengalaman</a></li>
-        <li><a href="#projects" class="hover:text-brand transition-colors">Proyek</a></li>
-        <li><a href="#certifications" class="hover:text-brand transition-colors">Sertifikasi</a></li>
+      <ul class="hidden md:flex items-center gap-7 text-[11px] font-bold tracking-widest uppercase text-gray-400">
+        <li><a href="#about" class="nav-link hover:text-brand transition-colors">Tentang</a></li>
+        <li><a href="#experience" class="nav-link hover:text-brand transition-colors">Pengalaman</a></li>
+        <li><a href="#projects" class="nav-link hover:text-brand transition-colors">Proyek</a></li>
+        <li><a href="#certifications" class="nav-link hover:text-brand transition-colors">Sertifikasi</a></li>
       </ul>
 
-      <a href="#contact" class="bg-brand text-dark px-5 py-2 rounded-full text-[10px] font-black hover:scale-105 transition-transform active:scale-95">
-        HUBUNGI SAYA
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="bg-brand text-dark px-5 py-2.5 rounded-full text-[10px] font-extrabold tracking-widest hover:scale-105 transition-transform active:scale-95">
+          HUBUNGI SAYA
+        </a>
+        <!-- Tombol menu mobile -->
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu" class="md:hidden w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden md:hidden glass bg-dark/90 rounded-3xl mt-2 p-3 shadow-2xl">
+      <ul class="flex flex-col text-xs font-bold tracking-widest uppercase text-gray-300">
+        <li><a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Tentang</a></li>
+        <li><a href="#experience" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Pengalaman</a></li>
+        <li><a href="#projects" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Proyek</a></li>
+        <li><a href="#certifications" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Sertifikasi</a></li>
+      </ul>
     </div>
   </nav>
 
   <!-- ============================== HERO / TENTANG SAYA ============================== -->
-  <main class="relative min-h-0 flex flex-col items-center pt-20 pb-8 px-5 overflow-hidden">
+  <main class="relative flex flex-col items-center pt-32 md:pt-40 pb-16 px-5 overflow-hidden">
 
-    <!-- Efek cahaya latar belakang -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+    <!-- Efek cahaya & grid latar belakang -->
+    <div class="absolute inset-0 -z-10 pointer-events-none">
+      <div class="absolute inset-0 grid-bg"></div>
       <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand/10 blur-[120px] rounded-full"></div>
       <div class="absolute bottom-[10%] right-[-10%] w-[30%] h-[30%] bg-blue-500/10 blur-[120px] rounded-full"></div>
     </div>
 
-    <div class="max-w-7xl w-full mx-auto">
+    <div class="max-w-6xl w-full mx-auto">
 
       <!-- Nama / judul -->
-      <div class="text-center mb-10 mt-10">
-        <span class="inline-block border border-brand/60 text-brand px-10 py-1 rounded-full text-[15px] font-bold mb-4 tracking-[0.2em] uppercase">
+      <div class="text-center mb-14 reveal">
+        <span class="inline-flex items-center gap-2 border border-brand/40 bg-brand/5 text-brand px-5 py-1.5 rounded-full text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
           Natha Widya Putra Nugraha
         </span>
 
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.05] mt-6">
+          Website <span class="text-gradient">Developer</span>
+        </h1>
+
         <!-- Ikon Media Sosial -->
-        <div class="flex justify-center items-center gap-6 mt-3 mb-2">
+        <div class="flex justify-center items-center gap-3 mt-8">
           <!-- GitHub -->
-          <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-400 hover:text-brand hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
             </svg>
           </a>
 
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-gray-400 hover:text-brand hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
           </a>
 
           <!-- Instagram -->
-          <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-gray-400 hover:text-brand hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
           </a>
         </div>
-
-        <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1.1]">
-        </h1>
       </div>
 
-      <div id="about" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+      <div id="about" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch scroll-mt-28 reveal">
 
         <!-- Kartu foto profil -->
-        <div class="md:col-span-4 glass rounded-[2.5rem] p-3 flex flex-col relative group overflow-hidden">
-          <div class="relative h-full overflow-hidden rounded-[2rem] aspect-square md:aspect-auto">
-            <img src="natha.jpg" alt="Natha" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+        <div class="md:col-span-4 glass rounded-3xl p-3 flex flex-col relative group overflow-hidden">
+          <div class="relative h-full overflow-hidden rounded-[1.25rem] aspect-square md:aspect-auto">
+            <img src="natha.jpg" alt="Natha" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent opacity-60"></div>
           </div>
         </div>
 
         <!-- Kartu teks tentang saya -->
-        <div class="md:col-span-8 glass rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="md:col-span-8 glass rounded-3xl p-7 md:p-10 flex flex-col justify-center relative overflow-hidden">
           <!-- Ikon dekoratif latar belakang -->
-          <div class="absolute -top-10 -right-10 text-brand/5 rotate-12">
+          <div class="absolute -top-10 -right-10 text-brand/5 rotate-12 pointer-events-none">
             <svg width="240" height="240" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.154c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
             </svg>
           </div>
 
           <div class="relative z-10">
-            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-              <span class="w-8 h-1 bg-brand rounded-full"></span>
-              Tentang Saya
-            </h2>
+            <span class="eyebrow">Profil</span>
+            <h2 class="section-title mb-6">Tentang Saya</h2>
 
-            <p class="text-gray-400 leading-relaxed text-lg">
-              Saya adalah mahasiswa Teknik Informatika di <span class="text-brand font-bold">Universitas Komputer Indonesia</span> dengan minat yang terus berkembang di bidang pengembangan web. Saya senang mengubah ide menjadi antarmuka yang bersih, ramah pengguna, dan menghidupkan desain dengan teknologi web modern.
-              <br><br>
-              Saya berpengalaman menggunakan JavaScript, TypeScript, dan PHP, serta aktif mengerjakan proyek dengan kerangka kerja seperti Next.js, Node.js, dan CodeIgniter. Saya gemar mengeksplorasi teknologi baru, meningkatkan kualitas kode, dan membangun antarmuka yang tidak hanya menarik secara visual tetapi juga nyaman digunakan.
-              <br><br>
-              Saat ini, saya berfokus mempertajam keahlian, memperluas portofolio, dan mempersiapkan diri untuk berkarier di industri pengembangan web. Saya selalu antusias untuk belajar, berkolaborasi, dan menghadapi tantangan baru yang mendorong pertumbuhan teknis maupun kreatif.
-            </p>
+            <div class="space-y-4 text-gray-400 leading-relaxed text-base md:text-[17px]">
+              <p>
+                Saya adalah mahasiswa Teknik Informatika di <span class="text-brand font-semibold">Universitas Komputer Indonesia</span> dengan minat yang terus berkembang di bidang pengembangan web. Saya senang mengubah ide menjadi antarmuka yang bersih, ramah pengguna, dan menghidupkan desain dengan teknologi web modern.
+              </p>
+              <p>
+                Saya berpengalaman menggunakan JavaScript, TypeScript, dan PHP, serta aktif mengerjakan proyek dengan kerangka kerja seperti Next.js, Node.js, dan CodeIgniter. Saya gemar mengeksplorasi teknologi baru, meningkatkan kualitas kode, dan membangun antarmuka yang tidak hanya menarik secara visual tetapi juga nyaman digunakan.
+              </p>
+              <p>
+                Saat ini, saya berfokus mempertajam keahlian, memperluas portofolio, dan mempersiapkan diri untuk berkarier di industri pengembangan web. Saya selalu antusias untuk belajar, berkolaborasi, dan menghadapi tantangan baru yang mendorong pertumbuhan teknis maupun kreatif.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -167,176 +274,183 @@
   </main>
 
   <!-- ============================== PENDIDIKAN ============================== -->
-  <section id="education" class="max-w-7xl mx-auto px-5 pt-12 pb-20">
-    <div class="flex flex-col items-center mb-14">
-      <h2 class="text-4xl font-extrabold tracking-tight mb-2">Pendidikan</h2>
-      <div class="h-1 w-20 bg-brand rounded-full"></div>
+  <section id="education" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+    <div class="mb-12 reveal">
+      <span class="eyebrow">Akademik</span>
+      <h2 class="section-title">Pendidikan</h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
       <!-- 1. Universitas Komputer Indonesia -->
-      <div class="glass rounded-[2rem] p-8 flex flex-col justify-between hover:border-brand/40 transition-all duration-300 group">
+      <div class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
         <div>
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="logo-box">
               <img src="/image & icon/logo unikom.png" alt="Logo Universitas Komputer Indonesia" class="w-full h-full object-contain rounded-xl">
             </div>
             <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-4 py-1.5 rounded-full border border-brand/20">
-                S1 · Teknik Informatika
-              </span>
-              <span class="text-xs font-bold text-gray-400">2022-2026</span>
+              <span class="tag text-brand bg-brand/10 border-brand/20">S1 · Teknik Informatika</span>
+              <span class="text-xs font-semibold text-gray-400">2022 – 2026</span>
             </div>
           </div>
 
-          <h3 class="text-2xl font-bold text-white group-hover:text-brand transition-colors mb-2">
+          <h3 class="text-xl md:text-2xl font-bold text-white group-hover:text-brand transition-colors mb-1">
             Universitas Komputer Indonesia
           </h3>
-          <p class="text-gray-400 text-sm">
-            Jurusan Informatika
-          </p>
+          <p class="text-gray-400 text-sm">Jurusan Informatika</p>
         </div>
 
         <div class="mt-6 pt-5 border-t border-white/5 flex items-center justify-between">
           <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Indeks Prestasi Kumulatif</span>
-          <span class="text-lg font-black text-white">3.60 <span class="text-xs font-semibold text-brand">/ 4.00</span></span>
+          <span class="text-lg font-extrabold text-white">3.60 <span class="text-xs font-semibold text-brand">/ 4.00</span></span>
         </div>
       </div>
 
       <!-- 2. SMAN 11 Garut -->
-      <div class="glass rounded-[2rem] p-8 flex flex-col justify-between hover:border-brand/40 transition-all duration-300 group">
+      <div class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
         <div>
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="logo-box">
               <img src="/image & icon/logo 11.jpeg" alt="Logo SMAN 11 Garut" class="w-full h-full object-contain rounded-xl">
             </div>
             <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-4 py-1.5 rounded-full border border-brand/20">
-                Matematika dan IPA
-              </span>
-              <span class="text-xs font-bold text-gray-400">2019-2022</span>
+              <span class="tag text-brand bg-brand/10 border-brand/20">Matematika dan IPA</span>
+              <span class="text-xs font-semibold text-gray-400">2019 – 2022</span>
             </div>
           </div>
 
-          <h3 class="text-2xl font-bold text-white group-hover:text-brand transition-colors mb-2">
+          <h3 class="text-xl md:text-2xl font-bold text-white group-hover:text-brand transition-colors mb-1">
             SMAN 11 Garut
           </h3>
-          <p class="text-gray-400 text-sm">
-            Matematika dan Ilmu Pengetahuan Alam (MIPA)
-          </p>
+          <p class="text-gray-400 text-sm">Matematika dan Ilmu Pengetahuan Alam (MIPA)</p>
         </div>
 
         <div class="mt-6 pt-5 border-t border-white/5 flex items-center justify-between">
           <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Nilai Rata-Rata</span>
-          <span class="text-lg font-black text-white">89.5</span>
+          <span class="text-lg font-extrabold text-white">89.5</span>
         </div>
       </div>
 
     </div>
   </section>
 
-<!-- ============================== PENGALAMAN ============================== -->
-  <section id="experience" class="max-w-7xl mx-auto px-5 py-24">
-    <div class="flex flex-col items-center mb-16">
-      <h2 class="text-4xl font-extrabold tracking-tight mb-2">Pengalaman Kerja</h2>
-      <div class="h-1 w-20 bg-brand rounded-full"></div>
+  <!-- ============================== PENGALAMAN ============================== -->
+  <section id="experience" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+    <div class="mb-12 reveal">
+      <span class="eyebrow">Karier</span>
+      <h2 class="section-title">Pengalaman Kerja</h2>
     </div>
 
-    <div class="w-full max-w-7xl mx-auto space-y-6">
+    <div class="space-y-4">
 
       <!-- 1. PT Walden Global Services -->
-      <div class="experience-item active glass rounded-[2rem] overflow-hidden transition-all duration-500">
-        <div class="flex items-center justify-between p-8 cursor-pointer hover:bg-white/5" onclick="toggleDropdown(this)">
-          <div class="flex items-center gap-6">
-            <div class="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0">
+      <div class="experience-item active glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+        <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
+          <div class="flex items-center gap-4 md:gap-5 min-w-0">
+            <div class="logo-box">
               <img src="wgs.png" alt="Logo PT Walden Global Services" class="w-full h-full object-contain rounded-xl">
             </div>
-            <div>
-              <h4 class="font-bold text-xl">PT Walden Global Services <span class="text-sm font-normal text-gray-400">· Bandung, Indonesia</span></h4></h4>
-              <p class="text-xs text-brand font-bold uppercase tracking-widest mt-0.5">Frontend Developer Intern · 30 Juni 2025 – 31 Oktober 2025</p>
+            <div class="min-w-0">
+              <h3 class="font-bold text-lg md:text-xl text-white">PT Walden Global Services</h3>
+              <p class="text-xs md:text-sm text-gray-400 mt-0.5">Frontend Developer Intern · Bandung, Indonesia</p>
+              <p class="text-[11px] text-brand font-bold uppercase tracking-widest mt-1.5">30 Juni 2025 – 31 Oktober 2025</p>
             </div>
           </div>
-          <svg class="dropdown-arrow w-6 h-6 text-gray-500 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
+          <span class="dropdown-arrow w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-gray-500 transition-all duration-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
 
-        <div class="experience-content max-h-0 opacity-0 px-8 overflow-hidden">
-          <div class="text-gray-400 pb-8 leading-relaxed">
-            <p class="mb-2">
-              Mengembangkan aplikasi manajemen cuti karyawan untuk kebutuhan internal di WGS. Berperan sebagai Frontend Developer Intern, tanggung jawab saya meliputi:
-            </p>
-            <ul class="space-y-1.5 list-disc list-inside">
-              <li>Mengembangkan aplikasi manajemen cuti karyawan berbasis web menggunakan <span class="text-white font-medium">Next.js</span>, <span class="text-white font-medium">React.js</span>, dan <span class="text-white font-medium">TypeScript</span>.</li>
-              <li>Mengimplementasikan antarmuka pengguna (user interface) yang responsif berdasarkan desain yang disediakan oleh tim UI/UX.</li>
-              <li>Menggunakan <span class="text-white font-medium">Tailwind CSS</span> untuk styling dan <span class="text-white font-medium">shadcn/ui</span> untuk komponen UI yang dapat digunakan kembali (reusable).</li>
-              <li>Mengintegrasikan REST API dan mengambil data dari endpoint backend menggunakan <span class="text-white font-medium">Axios</span> untuk menampilkan data dinamis pada aplikasi web.</li>
-              <li>Menggunakan <span class="text-white font-medium">PostgreSQL</span> sebagai basis data aplikasi serta berkolaborasi dengan tim backend untuk mengintegrasikan fungsionalitas frontend dan backend.</li>
-            </ul>
+        <div class="experience-content">
+          <div>
+            <div class="text-gray-400 px-6 md:px-7 pb-7 md:pl-[6.5rem] leading-relaxed text-sm md:text-[15px]">
+              <p class="mb-3">
+                Mengembangkan aplikasi manajemen cuti karyawan untuk kebutuhan internal di WGS. Berperan sebagai Frontend Developer Intern, tanggung jawab saya meliputi:
+              </p>
+              <ul class="space-y-2 list-disc pl-5 marker:text-brand">
+                <li>Mengembangkan aplikasi manajemen cuti karyawan berbasis web menggunakan <span class="text-white font-medium">Next.js</span>, <span class="text-white font-medium">React.js</span>, dan <span class="text-white font-medium">TypeScript</span>.</li>
+                <li>Mengimplementasikan antarmuka pengguna (user interface) yang responsif berdasarkan desain yang disediakan oleh tim UI/UX.</li>
+                <li>Menggunakan <span class="text-white font-medium">Tailwind CSS</span> untuk styling dan <span class="text-white font-medium">shadcn/ui</span> untuk komponen UI yang dapat digunakan kembali (reusable).</li>
+                <li>Mengintegrasikan REST API dan mengambil data dari endpoint backend menggunakan <span class="text-white font-medium">Axios</span> untuk menampilkan data dinamis pada aplikasi web.</li>
+                <li>Menggunakan <span class="text-white font-medium">PostgreSQL</span> sebagai basis data aplikasi serta berkolaborasi dengan tim backend untuk mengintegrasikan fungsionalitas frontend dan backend.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- 2. Client Project MA Persis Kudang -->
-      <div class="experience-item glass rounded-[2rem] overflow-hidden transition-all duration-500">
-        <div class="flex items-center justify-between p-8 cursor-pointer hover:bg-white/5" onclick="toggleDropdown(this)">
-          <div class="flex items-center gap-6">
-            <div class="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0">
+      <div class="experience-item glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+        <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
+          <div class="flex items-center gap-4 md:gap-5 min-w-0">
+            <div class="logo-box">
               <img src="/image & icon/logo kudang.jpg" alt="Logo MA Persis Kudang" class="w-full h-full object-contain rounded-xl">
             </div>
-            <div>
-              <h4 class="font-bold text-xl">Client Project MA Persis Kudang <span class="text-sm font-normal text-gray-400">· Bandung, Indonesia</span></h4>
-              <p class="text-xs text-brand font-bold uppercase tracking-widest mt-0.5">Full-stack Developer (Freelance) · 24 Desember 2025 – 15 Januari 2026</p>
+            <div class="min-w-0">
+              <h3 class="font-bold text-lg md:text-xl text-white">Client Project MA Persis Kudang</h3>
+              <p class="text-xs md:text-sm text-gray-400 mt-0.5">Full-stack Developer (Freelance) · Bandung, Indonesia</p>
+              <p class="text-[11px] text-brand font-bold uppercase tracking-widest mt-1.5">24 Desember 2025 – 15 Januari 2026</p>
             </div>
           </div>
-          <svg class="dropdown-arrow w-6 h-6 text-gray-500 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
+          <span class="dropdown-arrow w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-gray-500 transition-all duration-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
 
-        <div class="experience-content max-h-0 opacity-0 px-8 overflow-hidden">
-          <div class="text-gray-400 pb-8 leading-relaxed">
-            <ul class="space-y-1.5 list-disc list-inside">
-              <li>Mengembangkan sistem pendaftaran dan daftar ulang siswa berbasis web sesuai dengan kebutuhan klien.</li>
-              <li>Membangun aplikasi secara menyeluruh (end-to-end) menggunakan <span class="text-white font-medium">Next.js</span>, <span class="text-white font-medium">React.js</span>, dan <span class="text-white font-medium">TypeScript</span> yang mencakup pengembangan frontend dan backend.</li>
-              <li>Mengimplementasikan desain UI/UX menjadi antarmuka web yang fungsional dan responsif menggunakan <span class="text-white font-medium">Tailwind CSS</span> dan <span class="text-white font-medium">shadcn/ui</span>.</li>
-              <li>Mengembangkan fungsionalitas backend, endpoint API, integrasi basis data, serta logika aplikasi untuk mendukung alur pendaftaran dan daftar ulang.</li>
-              <li>Mengimplementasikan fitur unggah bukti pembayaran menggunakan <span class="text-white font-medium">Supabase Storage</span> untuk penyimpanan berkas berbasis cloud.</li>
-              <li>Menangani pengujian aplikasi, konfigurasi server, dan deployment <span class="text-white font-medium">VPS</span> agar aplikasi dapat diakses secara daring.</li>
-            </ul>
+        <div class="experience-content">
+          <div>
+            <div class="text-gray-400 px-6 md:px-7 pb-7 md:pl-[6.5rem] leading-relaxed text-sm md:text-[15px]">
+              <ul class="space-y-2 list-disc pl-5 marker:text-brand">
+                <li>Mengembangkan sistem pendaftaran dan daftar ulang siswa berbasis web sesuai dengan kebutuhan klien.</li>
+                <li>Membangun aplikasi secara menyeluruh (end-to-end) menggunakan <span class="text-white font-medium">Next.js</span>, <span class="text-white font-medium">React.js</span>, dan <span class="text-white font-medium">TypeScript</span> yang mencakup pengembangan frontend dan backend.</li>
+                <li>Mengimplementasikan desain UI/UX menjadi antarmuka web yang fungsional dan responsif menggunakan <span class="text-white font-medium">Tailwind CSS</span> dan <span class="text-white font-medium">shadcn/ui</span>.</li>
+                <li>Mengembangkan fungsionalitas backend, endpoint API, integrasi basis data, serta logika aplikasi untuk mendukung alur pendaftaran dan daftar ulang.</li>
+                <li>Mengimplementasikan fitur unggah bukti pembayaran menggunakan <span class="text-white font-medium">Supabase Storage</span> untuk penyimpanan berkas berbasis cloud.</li>
+                <li>Menangani pengujian aplikasi, konfigurasi server, dan deployment <span class="text-white font-medium">VPS</span> agar aplikasi dapat diakses secara daring.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. PT Dinamas Insan Kreasi Andalan -->
-      <div class="experience-item glass rounded-[2rem] overflow-hidden transition-all duration-500">
-        <div class="flex items-center justify-between p-8 cursor-pointer hover:bg-white/5" onclick="toggleDropdown(this)">
-          <div class="flex items-center gap-6">
-            <div class="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shrink-0">
-              <img src="/image & icon/logo dika.png" alt="Logo PT Dinamas Insan Kreasi Andalan" class="w-full h-full object-contain rounded-xl">
+      <!-- 3. PT Danamas Insan Kreasi Andalan -->
+      <div class="experience-item glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+        <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
+          <div class="flex items-center gap-4 md:gap-5 min-w-0">
+            <div class="logo-box">
+              <img src="/image & icon/logo dika.png" alt="Logo PT Danamas Insan Kreasi Andalan" class="w-full h-full object-contain rounded-xl">
             </div>
-            <div>
-              <h4 class="font-bold text-xl">PT Dinamas Insan Kreasi Andalan <span class="text-sm font-normal text-gray-400">· Jakarta, Indonesia</span></h4>
-              <p class="text-xs text-brand font-bold uppercase tracking-widest mt-0.5">Sales Promotion Boy · 31 Oktober – Sekarang</p>
+            <div class="min-w-0">
+              <h3 class="font-bold text-lg md:text-xl text-white">PT Danamas Insan Kreasi Andalan</h3>
+              <p class="text-xs md:text-sm text-gray-400 mt-0.5">Sales Promotion Boy · Jakarta, Indonesia</p>
+              <p class="text-[11px] text-brand font-bold uppercase tracking-widest mt-1.5">31 Oktober – Sekarang</p>
             </div>
           </div>
-          <svg class="dropdown-arrow w-6 h-6 text-gray-500 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
+          <span class="dropdown-arrow w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-gray-500 transition-all duration-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
 
-        <div class="experience-content max-h-0 opacity-0 px-8 overflow-hidden">
-          <div class="text-gray-400 pb-8 leading-relaxed">
-            <ul class="space-y-1.5 list-disc list-inside">
-              <li>Melayani nasabah dalam proses penukaran struk belanja menjadi voucher belanja maupun cashback sesuai ketentuan program <span class="text-white font-medium">BCA</span>.</li>
-              <li>Memberikan informasi dan menjelaskan program promosi <span class="text-white font-medium">BCA</span> kepada nasabah secara jelas, ramah, dan komunikatif.</li>
-              <li>Memeriksa kelengkapan struk belanja serta memastikan persyaratan penukaran telah terpenuhi.</li>
-              <li>Memproses penukaran voucher dan reward kartu kredit serta melakukan penginputan data transaksi ke dalam sistem.</li>
-              <li>Mengarahkan nasabah yang membutuhkan bantuan aktivasi <span class="text-white font-medium">myBCA</span> kepada petugas SPG terkait.</li>
-              <li>Menangani pertanyaan dan kebutuhan nasabah dengan mengutamakan keramahan, ketelitian, dan kualitas pelayanan.</li>
-              <li>Berkoordinasi dengan tim SPB dan SPG untuk memastikan pelayanan berjalan lancar selama kegiatan berlangsung.</li>
-            </ul>
+        <div class="experience-content">
+          <div>
+            <div class="text-gray-400 px-6 md:px-7 pb-7 md:pl-[6.5rem] leading-relaxed text-sm md:text-[15px]">
+              <ul class="space-y-2 list-disc pl-5 marker:text-brand">
+                <li>Melayani nasabah dalam proses penukaran struk belanja menjadi voucher belanja maupun cashback sesuai ketentuan program <span class="text-white font-medium">BCA</span>.</li>
+                <li>Memberikan informasi dan menjelaskan program promosi <span class="text-white font-medium">BCA</span> kepada nasabah secara jelas, ramah, dan komunikatif.</li>
+                <li>Memeriksa kelengkapan struk belanja serta memastikan persyaratan penukaran telah terpenuhi.</li>
+                <li>Memproses penukaran voucher dan reward kartu kredit serta melakukan penginputan data transaksi ke dalam sistem.</li>
+                <li>Mengarahkan nasabah yang membutuhkan bantuan aktivasi <span class="text-white font-medium">myBCA</span> kepada petugas SPG terkait.</li>
+                <li>Menangani pertanyaan dan kebutuhan nasabah dengan mengutamakan keramahan, ketelitian, dan kualitas pelayanan.</li>
+                <li>Berkoordinasi dengan tim SPB dan SPG untuk memastikan pelayanan berjalan lancar selama kegiatan berlangsung.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -345,28 +459,22 @@
   </section>
 
   <!-- ============================== PROYEK ============================== -->
-  <section id="projects" class="max-w-7xl mx-auto px-5 py-24">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-      <div>
-        <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Website</h2>
-      </div>
-      <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
+  <section id="projects" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+    <div class="mb-12 reveal">
+      <span class="eyebrow">Portofolio</span>
+      <h2 class="section-title">Proyek Website</h2>
+      <p class="section-desc">Beberapa aplikasi web yang pernah saya kembangkan, dari proyek klien hingga proyek mandiri.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 
-   <!-- 1. CustomApp 3D Furniture -->
-      <div class="group cursor-default">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-          <img src="./image & icon/custom.png" alt="CustomApp Furniture" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent"></div>
+      <!-- 1. CustomApp 3D Furniture -->
+      <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-900 aspect-video">
+          <img src="./image & icon/custom.png" alt="CustomApp Furniture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/10 to-transparent"></div>
 
-          <a
-            href="./jurnal debbi.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="absolute bottom-5 right-5 z-10 inline-flex items-center gap-2 bg-brand text-dark px-4 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg hover:scale-105 transition-transform active:scale-95"
-          >
+          <a href="./jurnal debbi.pdf" target="_blank" rel="noopener noreferrer" class="btn-brand absolute bottom-4 right-4 z-10">
             Baca Dokumentasi
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -374,234 +482,350 @@
           </a>
         </div>
 
-        <div class="px-2">
+        <div class="p-4 md:p-5 flex flex-col flex-1">
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[10px] font-black tracking-widest uppercase text-yellow-400 bg-yellow-400/10 px-4 py-1.5 rounded-full border border-yellow-400/20">Three.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-orange-400 bg-orange-400/10 px-4 py-1.5 rounded-full border border-orange-400/20">Blender</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-green-500 bg-green-500/10 px-4 py-1.5 rounded-full border border-green-500/20">Node.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Prisma ORM</span>
+            <span class="tag text-yellow-400 bg-yellow-400/10 border-yellow-400/20">Three.js</span>
+            <span class="tag text-orange-400 bg-orange-400/10 border-orange-400/20">Blender</span>
+            <span class="tag text-green-500 bg-green-500/10 border-green-500/20">Node.js</span>
+            <span class="tag text-blue-500 bg-blue-500/10 border-blue-500/20">Prisma ORM</span>
           </div>
-          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">3D Furniture Customizer</h3>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-brand transition-colors">3D Furniture Customizer</h3>
           <div class="flex flex-col items-start">
-            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
+            <p class="text-gray-400 text-sm md:text-[15px] line-clamp-3 leading-relaxed">
               Aplikasi web 3D interaktif yang dibuat untuk Debbi Meubel Garut agar pengguna dapat menyesuaikan produk furnitur secara real-time. Saya mengerjakan seluruh proses pengembangan termasuk pembuatan model 3D di Blender dan perenderan dengan Three.js. Pengguna dapat mengubah ukuran, mengatur konfigurasi rak (kosong, laci tarik, atau sekat), memasang gantungan, dan menyesuaikan mekanisme pintu (kiri, kanan, atau tarik). Sisi klien menggunakan HTML, CSS, JavaScript, dan Tailwind, sedangkan server berjalan dengan Node.js dan Express.
             </p>
-            <button onclick="toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors cursor-pointer">
-              Baca selengkapnya &darr;
-            </button>
+            <button type="button" onclick="toggleReadMore(this)" class="read-more">Baca selengkapnya &darr;</button>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 2. Persis PPDB -->
-    <div class="group cursor-default">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-          <img src="./image & icon/ppdb.png" alt="Persis PPDB" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
+      <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-900 aspect-video">
+          <img src="./image & icon/ppdb.png" alt="Persis PPDB" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent"></div>
         </div>
-       
-        <div class="px-2">
+
+        <div class="p-4 md:p-5 flex flex-col flex-1">
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[10px] font-black tracking-widest uppercase text-white bg-white/10 px-4 py-1.5 rounded-full border border-white/20">Next.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-400 bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">TypeScript</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-green-400 bg-green-400/10 px-4 py-1.5 rounded-full border border-green-400/20">Supabase</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Prisma ORM</span>
+            <span class="tag text-white bg-white/10 border-white/20">Next.js</span>
+            <span class="tag text-blue-400 bg-blue-400/10 border-blue-400/20">TypeScript</span>
+            <span class="tag text-green-400 bg-green-400/10 border-green-400/20">Supabase</span>
+            <span class="tag text-blue-500 bg-blue-500/10 border-blue-500/20">Prisma ORM</span>
           </div>
-          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">MA Persis Kudang PPDB</h3>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-brand transition-colors">MA Persis Kudang PPDB</h3>
           <div class="flex flex-col items-start">
-            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
+            <p class="text-gray-400 text-sm md:text-[15px] line-clamp-3 leading-relaxed">
               Aplikasi web full-stack untuk pendaftaran peserta didik baru dan daftar ulang secara daring. Saya mengembangkan aplikasi ini secara mandiri mulai dari perancangan UI/UX hingga deployment ke VPS. Fiturnya mencakup pengisian data, unggah bukti pembayaran melalui Supabase, alur persetujuan admin, serta sistem tagihan berbasis NISN. Dibangun menggunakan Next.js, TypeScript, Tailwind CSS, Shadcn UI, dan Axios untuk integrasi API yang andal.
             </p>
-            <button onclick="event.preventDefault(); toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors">
-              Baca selengkapnya &darr;
-            </button>
+            <button type="button" onclick="toggleReadMore(this)" class="read-more">Baca selengkapnya &darr;</button>
           </div>
         </div>
-      </a>
-    </div>
-     
+      </article>
+
       <!-- 3. WGS Leave Management -->
-      <div class="group cursor-default">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-          <img src="./image & icon/leaveapps.png" alt="WGS Leave Management" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
+      <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-900 aspect-video">
+          <img src="./image & icon/leaveapps.png" alt="WGS Leave Management" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent"></div>
         </div>
-        <div class="px-2">
+
+        <div class="p-4 md:p-5 flex flex-col flex-1">
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[10px] font-black tracking-widest uppercase text-white bg-white/10 px-4 py-1.5 rounded-full border border-white/20">Next.js</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-teal-400 bg-teal-400/10 px-4 py-1.5 rounded-full border border-teal-400/20">Tailwind CSS</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Prisma ORM</span>
+            <span class="tag text-white bg-white/10 border-white/20">Next.js</span>
+            <span class="tag text-teal-400 bg-teal-400/10 border-teal-400/20">Tailwind CSS</span>
+            <span class="tag text-blue-500 bg-blue-500/10 border-blue-500/20">Prisma ORM</span>
           </div>
-          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">WGS Internal Leave System</h3>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-brand transition-colors">WGS Internal Leave System</h3>
           <div class="flex flex-col items-start">
-            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
+            <p class="text-gray-400 text-sm md:text-[15px] line-clamp-3 leading-relaxed">
               Sistem manajemen cuti internal yang dirancang untuk mendigitalkan pengajuan cuti dan mengurangi beban kerja tim HR secara signifikan. Dikembangkan secara tim, saya berperan utama sebagai Frontend Developer. Tanggung jawab saya meliputi menerjemahkan desain UI/UX menjadi halaman web responsif serta mengintegrasikan endpoint backend menggunakan Axios untuk pengambilan data. Antarmuka dibangun menggunakan Next.js, TypeScript, Tailwind CSS, dan Shadcn UI untuk komponen yang dapat digunakan kembali.
             </p>
-            <button onclick="toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors">
-              Baca selengkapnya &darr;
-            </button>
+            <button type="button" onclick="toggleReadMore(this)" class="read-more">Baca selengkapnya &darr;</button>
           </div>
+        </div>
+      </article>
+
+      <!-- 4. Garden Track Digital -->
+      <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-900 aspect-video">
+          <img src="./image & icon/gardentrack.png" alt="Garden Track" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="p-4 md:p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag text-brand bg-brand/10 border-brand/20">CI4</span>
+            <span class="tag text-blue-500 bg-blue-500/10 border-blue-500/20">Python</span>
+            <span class="tag text-purple-400 bg-purple-400/10 border-purple-400/20">Bootstrap</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-brand transition-colors">Garden Track Digital</h3>
+          <div class="flex flex-col items-start">
+            <p class="text-gray-400 text-sm md:text-[15px] line-clamp-3 leading-relaxed">
+              Proyek mandiri berupa sistem pemantauan tanaman untuk memantau pertumbuhan tanaman secara terukur. Dilengkapi fitur pengolahan citra terintegrasi untuk deteksi spesies tanaman secara akurat. Untuk mewujudkannya, saya melatih model deteksi kustom menggunakan Python sebelum mengintegrasikannya ke sistem utama. Platform web utama dibangun dari awal menggunakan CodeIgniter 4 (CI4) dan Bootstrap untuk desain antarmuka.
+            </p>
+            <button type="button" onclick="toggleReadMore(this)" class="read-more">Baca selengkapnya &darr;</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================== PROYEK SAINS DATA ============================== -->
+  <section id="data-science" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+    <div class="mb-12 reveal">
+      <span class="eyebrow">Analitik</span>
+      <h2 class="section-title">Proyek Sains Data</h2>
+      <p class="section-desc">Eksplorasi data, pemodelan prediktif, dan visualisasi analitik.</p>
+    </div>
+
+    <div id="dataScienceProjects" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+      <!-- 1. Prediksi Hasil Produksi Padi di India -->
+      <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-900 aspect-video">
+          <img src="./image & icon/logo india.png" alt="Prediksi Hasil Produksi Padi di India" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/10 to-transparent"></div>
+
+          <button type="button" onclick="openPptModal()" class="btn-brand absolute bottom-4 right-4 z-10">
+            Selengkapnya
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-4 md:p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag text-brand bg-brand/10 border-brand/20">Regresi Linear Sederhana</span>
+            <span class="tag text-blue-400 bg-blue-400/10 border-blue-400/20">CRISP-DM</span>
+          </div>
+
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-white group-hover:text-brand transition-colors">
+            Prediksi Hasil Produksi Padi di India
+          </h3>
+
+          <div class="flex flex-col items-start">
+            <p class="text-gray-400 text-sm md:text-[15px] line-clamp-3 leading-relaxed">
+              Proyek ini bertujuan memprediksi hasil produksi padi di India menggunakan algoritma Regresi Linear Sederhana. Dataset yang digunakan berasal dari India Agriculture Crop Production Dataset (Kaggle) dengan fokus pada komoditas padi periode 2010–2015 sebanyak 4.160 data, menggunakan variabel Area (luas lahan) sebagai variabel independen dan Production (hasil produksi) sebagai variabel dependen. Data diproses melalui tahap data preparation seperti pengecekan missing value, log transform untuk mengurangi outlier, dan normalisasi Min-Max. Model regresi kemudian dibangun dengan pembagian 80% data latih dan 20% data uji, serta dievaluasi menggunakan MSE, RMSE, MAE, dan R². Hasil evaluasi menunjukkan akurasi model sangat baik dengan R² sebesar 0,987, yang menandakan bahwa luas lahan sangat berpengaruh terhadap produksi padi. Model ini kemudian digunakan untuk memprediksi produksi padi lima tahun ke depan, dan diimplementasikan dalam dashboard interaktif menggunakan Streamlit untuk membantu FAO India dalam pengambilan keputusan terkait kebijakan pertanian dan ketahanan pangan.
+            </p>
+            <button type="button" onclick="toggleReadMore(this)" class="read-more">Baca selengkapnya &darr;</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================== SERTIFIKASI ============================== -->
+  <section id="certifications" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+    <div class="mb-12 reveal">
+      <span class="eyebrow">Pencapaian</span>
+      <h2 class="section-title">Sertifikasi</h2>
+      <p class="section-desc">Sertifikat kompetensi, pelatihan, dan pencapaian teknis. Klik sertifikat untuk melihat ukuran penuh.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Sertifikat 1 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif cisco.png" data-title="Introduction to Networks" data-issuer="Cisco Networking Academy" data-date="Februari 2024"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif cisco.png" alt="Introduction to Networks" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">Februari 2024</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Introduction to Networks</h3>
+          <p class="text-sm text-gray-400">Cisco Networking Academy</p>
         </div>
       </div>
 
-      <!-- 4. Garden Track Digital -->
-      <div class="group cursor-default">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-          <img src="./image & icon/gardentrack.png" alt="Garden Track" class="w-full h-full object-cover transition-opacity duration-700 opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
+      <!-- Sertifikat 2 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif bnsp.png" data-title="Pengembang Web" data-issuer="Badan Nasional Sertifikasi Profesi" data-date="02 Maret 2026 - 02 Maret 2028"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif bnsp.png" alt="Pengembang Web" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
         </div>
-        <div class="px-2">
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-4 py-1.5 rounded-full border border-brand/20">CI4</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-blue-500 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Python</span>
-            <span class="text-[10px] font-black tracking-widest uppercase text-purple-400 bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">Bootstrap</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">Garden Track Digital</h3>
-          <div class="flex flex-col items-start">
-            <p class="text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
-              Proyek mandiri berupa sistem pemantauan tanaman untuk memantau pertumbuhan tanaman secara terukur. Dilengkapi fitur pengolahan citra terintegrasi untuk deteksi spesies tanaman secara akurat. Untuk mewujudkannya, saya melatih model deteksi kustom menggunakan Python sebelum mengintegrasikannya ke sistem utama. Platform web utama dibangun dari awal menggunakan CodeIgniter 4 (CI4) dan Bootstrap untuk desain antarmuka.
-            </p>
-            <button onclick="toggleReadMore(this)" class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors">
-              Baca selengkapnya &darr;
-            </button>
-          </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">02 Maret 2026 - 02 Maret 2028</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Pengembang Web</h3>
+          <p class="text-sm text-gray-400">Badan Nasional Sertifikasi Profesi</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 3 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif gemini.png" data-title="Gemini Certified Student" data-issuer="Gemini Certification" data-date="27 Agustus 2026 - 27 Agustus 2029"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif gemini.png" alt="Gemini Certified Student" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">27 Agustus 2026 - 27 Agustus 2029</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Gemini Certified Student</h3>
+          <p class="text-sm text-gray-400">Gemini Certification</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 4 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif ibm skil hactive.png" data-title="Code Generations and Optimization" data-issuer="Hacktiv8 & IBM SkillsBuild" data-date="9 & 11 Oktober 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif ibm skil hactive.png" alt="Code Generations and Optimization" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">9 &amp; 11 Oktober 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Code Generations and Optimization</h3>
+          <p class="text-sm text-gray-400">Hacktiv8 &amp; IBM SkillsBuild</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 5 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif toefl.png" data-title="Sertifikat TOEFL (Score:477)" data-issuer="Universitas Komputer Indonesia" data-date="10 November 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif toefl.png" alt="Sertifikat TOEFL (Score:477)" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">10 November 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Sertifikat TOEFL (Score:477)</h3>
+          <p class="text-sm text-gray-400">Universitas Komputer Indonesia</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 6 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif dicoding.png" data-title="Belajar dasar AI" data-issuer="Dicoding Indonesia" data-date="8 Oktober 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif dicoding.png" alt="Belajar dasar AI" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">8 Oktober 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Belajar dasar AI</h3>
+          <p class="text-sm text-gray-400">Dicoding Indonesia</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 7 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif ibm 2.png" data-title="Use Generative AI for Software Development" data-issuer="IBM SkillsBuild" data-date="09 September 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif ibm 2.png" alt="Use Generative AI for Software Development" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">09 September 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Use Generative AI for Software Development</h3>
+          <p class="text-sm text-gray-400">IBM SkillsBuild</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 8 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif ibm 3.png" data-title="IBM Granite Models for Software Development" data-issuer="IBM SkillsBuild" data-date="09 September 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif ibm 3.png" alt="IBM Granite Models for Software Development" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">09 September 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">IBM Granite Models for Software Development</h3>
+          <p class="text-sm text-gray-400">IBM SkillsBuild</p>
+        </div>
+      </div>
+
+      <!-- Sertifikat 9 -->
+      <div onclick="openCertModal(this)" data-src="/image & icon/sertif ibm 1.png" data-title="Code Generations and Optimization Using IBM Granite" data-issuer="IBM SkillsBuild" data-date="09 September 2025"
+        class="glass rounded-3xl p-3 flex flex-col cursor-pointer group hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <div class="relative overflow-hidden rounded-[1.25rem] bg-zinc-950/90 p-2 aspect-[4/3] flex items-center justify-center border border-white/5">
+          <img src="/image & icon/sertif ibm 1.png" alt="Code Generations and Optimization Using IBM Granite" class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500">
+        </div>
+        <div class="p-3 pt-4">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-brand">09 September 2025</span>
+          <h3 class="text-base md:text-lg font-bold mt-1.5 mb-1 text-white group-hover:text-brand transition-colors leading-snug">Code Generations and Optimization Using IBM Granite</h3>
+          <p class="text-sm text-gray-400">IBM SkillsBuild</p>
         </div>
       </div>
 
     </div>
   </section>
 
-<!-- ============================== PROYEK SAINS DATA ============================== -->
-<section id="data-science" class="max-w-7xl mx-auto px-5 py-24">
-  <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-    <div>
-      <h2 class="text-4xl font-extrabold tracking-tight mb-2">Proyek Sains Data</h2>
-      <p class="text-gray-400 text-sm">Eksplorasi data, pemodelan prediktif, dan visualisasi analitik.</p>
+  <!-- ============================== KONTAK / FOOTER ============================== -->
+  <footer id="contact" class="px-5 pt-28 pb-10 text-center bg-[radial-gradient(circle_at_bottom,rgba(0,255,136,0.06)_0%,transparent_70%)]">
+    <div class="max-w-3xl mx-auto reveal">
+      <span class="eyebrow justify-center">Kontak</span>
+      <h2 class="text-4xl md:text-6xl font-extrabold mt-4 mb-10 tracking-tighter leading-tight">
+        Siap mewujudkan <br>ide menjadi <span class="text-brand">nyata?</span>
+      </h2>
+
+      <a href="mailto:nathawidya7@gmail.com" class="inline-flex items-center gap-3 md:gap-4 text-lg md:text-2xl font-bold glass px-7 md:px-10 py-4 md:py-5 rounded-full hover:bg-white/5 hover:border-brand/40 transition-all group">
+        nathawidya7@gmail.com
+        <svg class="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-2 transition-transform text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
     </div>
-    <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
-  </div>
 
-  <id="dataScienceProjects" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-
-    <!-- 1. Prediksi Hasil Produksi Padi di India -->
-    <div class="group cursor-default">
-      <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 mb-6 aspect-video shadow-2xl">
-        <img
-          src="./image & icon/logo india.png"
-          alt="Prediksi Hasil Produksi Padi di India"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        >
-
-        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent"></div>
-
-        <button
-          type="button"
-          onclick="openPptModal()"
-          class="absolute bottom-5 right-5 z-10 inline-flex items-center gap-2 bg-brand text-dark px-4 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg hover:scale-105 transition-transform active:scale-95"
-        >
-          Selengkapnya
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="px-2">
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-4 py-1.5 rounded-full border border-brand/20">Regresi Linear Sederhana</span>
-          <span class="text-[10px] font-black tracking-widest uppercase text-blue-400 bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">CRISP-DM</span>
-          <span class="text-[10px] font-black tracking-widest uppercase text-purple-400 bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">R² = 0,987</span>
-        </div>
-
-        <h3 class="text-2xl font-bold mb-3 group-hover:text-brand transition-colors">
-          Prediksi Hasil Produksi Padi di India
-        </h3>
-
-        <div class="flex flex-col items-start">
-          <p class="data-description text-gray-500 line-clamp-3 leading-relaxed transition-all duration-300">
-            Proyek ini bertujuan memprediksi hasil produksi padi di India menggunakan algoritma Regresi Linear Sederhana. Dataset yang digunakan berasal dari India Agriculture Crop Production Dataset (Kaggle) dengan fokus pada komoditas padi periode 2010–2015 sebanyak 4.160 data, menggunakan variabel Area (luas lahan) sebagai variabel independen dan Production (hasil produksi) sebagai variabel dependen. Data diproses melalui tahap data preparation seperti pengecekan missing value, log transform untuk mengurangi outlier, dan normalisasi Min-Max. Model regresi kemudian dibangun dengan pembagian 80% data latih dan 20% data uji, serta dievaluasi menggunakan MSE, RMSE, MAE, dan R². Hasil evaluasi menunjukkan akurasi model sangat baik dengan R² sebesar 0,987, yang menandakan bahwa luas lahan sangat berpengaruh terhadap produksi padi. Model ini kemudian digunakan untuk memprediksi produksi padi lima tahun ke depan, dan diimplementasikan dalam dashboard interaktif menggunakan Streamlit untuk membantu FAO India dalam pengambilan keputusan terkait kebijakan pertanian dan ketahanan pangan.
-          </p>
-
-          <button
-            type="button"
-            onclick="toggleReadMore(this)"
-            class="text-xs text-brand mt-2 font-bold uppercase tracking-widest hover:text-white transition-colors cursor-pointer"
-          >
-            Baca selengkapnya &darr;
-          </button>
-        </div>
+    <div class="max-w-6xl mx-auto mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-[10px] font-bold tracking-widest uppercase">
+      <div>© 2026 Natha Widya Putra Nugraha</div>
+      <div class="flex gap-6">
+        <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">LinkedIn</a>
+        <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">Instagram</a>
       </div>
     </div>
-  </section>    
+  </footer>
 
   <!-- ============================== MODAL PPT SAINS DATA ============================== -->
-  <div
-    id="pptModal"
-    onclick="if(event.target === this) closePptModal()"
-    class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4"
-  >
-    <div class="glass rounded-[2rem] max-w-5xl w-full max-h-[90vh] flex flex-col p-5 md:p-8 relative border border-white/15 shadow-2xl">
+  <div id="pptModal" onclick="if(event.target === this) closePptModal()" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass bg-dark/80 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col p-5 md:p-8 relative border border-white/15 shadow-2xl">
       <!-- Header Modal -->
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
         <div>
-          <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-            Presentasi Proyek Sains Data (19 Slide)
-          </span>
-          <h3 class="text-xl md:text-2xl font-bold text-white mt-2">
+          <span class="tag text-brand bg-brand/10 border-brand/20">Presentasi Proyek Sains Data (19 Slide)</span>
+          <h3 class="text-lg md:text-2xl font-bold text-white mt-3 leading-snug">
             Prediksi Hasil Produksi Padi di India Menggunakan Algoritma Regresi Linear Sederhana
           </h3>
-          <p class="text-xs md:text-sm text-gray-400 mt-0.5">
+          <p class="text-xs md:text-sm text-gray-400 mt-1">
             Natha Widya Putra Nugraha · Teknik Informatika · Universitas Komputer Indonesia
           </p>
         </div>
-        <button
-          type="button"
-          onclick="closePptModal()"
-          aria-label="Tutup modal PPT"
-          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-        >
-          ✕
-        </button>
+        <button type="button" onclick="closePptModal()" aria-label="Tutup modal PPT" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">✕</button>
       </div>
 
       <!-- Konten Slide / Embed PDF -->
       <div class="overflow-y-auto py-5 space-y-5 pr-1 text-sm text-gray-300 leading-relaxed">
-        <!-- Opsional: jika file PPT INDIA.pdf diletakkan di folder yang sama, iframe akan otomatis memuatnya -->
         <div class="rounded-2xl overflow-hidden border border-white/10 bg-zinc-950">
-          <div class="px-4 py-2.5 bg-white/5 flex items-center justify-between text-xs text-gray-400">
+          <div class="px-4 py-2.5 bg-white/5 flex items-center justify-between gap-3 text-xs text-gray-400">
             <span>Dokumen Presentasi: <strong class="text-white">PPT INDIA.pdf</strong></span>
-            <a href="./PPT INDIA.pdf" target="_blank" rel="noopener noreferrer" class="text-brand font-bold hover:underline">
-              Buka File PDF &rarr;
-            </a>
+            <a href="./PPT INDIA.pdf" target="_blank" rel="noopener noreferrer" class="text-brand font-bold hover:underline shrink-0">Buka File PDF &rarr;</a>
           </div>
           <iframe src="PPT INDIA.pdf" class="w-full h-[380px] md:h-[460px]" title="PPT INDIA"></iframe>
         </div>
 
         <!-- Ringkasan Isi Presentasi per Topik -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
-            <p class="text-xs font-black uppercase tracking-widest text-brand mb-1.5">Latar Belakang & Rumusan Masalah</p>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand mb-2">Latar Belakang & Rumusan Masalah</p>
             <p class="text-gray-400 text-xs md:text-sm">
               India merupakan salah satu produsen dan eksportir beras terbesar dunia, namun pangsa sektor pertanian terhadap pendapatan nasional dan ekspor cenderung menurun. Model Regresi Linear Sederhana dan dashboard interaktif dihadirkan untuk membantu FAO India memprediksi produksi padi dan membaca tren kenaikan/penurunan tahunan (2010–2015).
             </p>
           </div>
 
-          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
-            <p class="text-xs font-black uppercase tracking-widest text-brand mb-1.5">Metodologi & Data Understanding</p>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand mb-2">Metodologi & Data Understanding</p>
             <p class="text-gray-400 text-xs md:text-sm">
               Menggunakan kerangka kerja CRISP-DM dan dataset Kaggle (<em>India Agriculture Crop Production Dataset</em>) yang difilter pada komoditas <em>Rice</em> periode 2010–2015 sebanyak 4.160 baris dengan variabel <em>Area</em> (independen) dan <em>Production</em> (dependen).
             </p>
           </div>
 
-          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
-            <p class="text-xs font-black uppercase tracking-widest text-brand mb-1.5">Data Preparation & Modeling</p>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand mb-2">Data Preparation & Modeling</p>
             <p class="text-gray-400 text-xs md:text-sm">
               Tanpa missing value dan duplikat, diterapkan transformasi log <span class="text-white">log(X + 1)</span> untuk mengatasi distribusi <em>right-skewed</em> &amp; outlier, lalu normalisasi Min-Max (0–1). Data dibagi 80% latih (3.328 data) dan 20% uji (832 data) dengan persamaan <span class="text-white">Y = 0,09093 + 0,89561X</span>.
             </p>
           </div>
 
-          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
-            <p class="text-xs font-black uppercase tracking-widest text-brand mb-1.5">Evaluasi, Prediksi 2016–2020 & Deployment</p>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand mb-2">Evaluasi, Prediksi 2016–2020 & Deployment</p>
             <p class="text-gray-400 text-xs md:text-sm">
               Raih <span class="text-white">R² = 0,987</span> (MSE ~0,00050, RMSE ~0,0224, MAE ~0,0187). Prediksi 2016–2020 meningkat dari 187,87 ton menjadi 659,26 ton dan di-deploy pada dashboard Streamlit untuk mendukung kebijakan ketahanan pangan FAO India.
             </p>
@@ -611,322 +835,37 @@
     </div>
   </div>
 
-<!-- ============================== SERTIFIKASI ============================== -->
-  <section id="certifications" class="max-w-7xl mx-auto px-5 py-24">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-      <div>
-        <h2 class="text-4xl font-extrabold tracking-tight mb-2">Sertifikasi</h2>
-        <p class="text-gray-400 text-sm">Sertifikat kompetensi, pelatihan, dan pencapaian teknis. Klik sertifikat untuk melihat ukuran penuh.</p>
-      </div>
-      <div class="h-[1px] flex-1 bg-white/10 hidden md:block mx-10 mb-4"></div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-      <!-- Sertifikat 1 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif cisco.png"
-        data-title="Introduction to Networks"
-        data-issuer="Cisco Networking Academy"
-        data-date="Februari 2024"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif cisco.png"
-            alt="Introduction to Networks"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              Februari 2024
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Introduction to Networks
-            </h3>
-            <p class="text-sm text-gray-400">Cisco Networking Academy</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 2 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif bnsp.png"
-        data-title="Pengembang Web"
-        data-issuer="Badan Nasional Sertifikasi Profesi"
-        data-date="02 Maret 2026 - 02 Maret 2028"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif bnsp.png"
-            alt="Pengembang Web"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              02 Maret 2026 - 02 Maret 2028
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Pengembang Web
-            </h3>
-            <p class="text-sm text-gray-400">Badan Nasional Sertifikasi Profesi</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 3 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif gemini.png"
-        data-title="Gemini Certified Student"
-        data-issuer="Gemini Certification"
-        data-date="27 Agustus 2026 - 27 Agustus 2029"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif gemini.png"
-            alt="Gemini Certified Student"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              27 Agustus 2026 - 27 Agustus 2029
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Gemini Certified Student
-            </h3>
-            <p class="text-sm text-gray-400">Gemini Certification</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 4 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif ibm skil hactive.png"
-        data-title="Code Generations and Optimization"
-        data-issuer="Hacktiv8 & IBM SkillsBuild"
-        data-date="9 & 11 Oktober 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif ibm skil hactive.png"
-            alt="Code Generations and Optimization"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              9 & 11 Oktober 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Code Generations and Optimization
-            </h3>
-            <p class="text-sm text-gray-400">Hacktiv8 & IBM SkillsBuild</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 5 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif toefl.png"
-        data-title="Sertifikat TOEFL (Score:477)"
-        data-issuer="Universitas Komputer Indonesia"
-        data-date="10 November 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif toefl.png"
-            alt="Sertifikat TOEFL (Score:477)"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              10 November 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Sertifikat TOEFL (Score:477)
-            </h3>
-            <p class="text-sm text-gray-400">Universitas Komputer Indonesia</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 6 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif dicoding.png"
-        data-title="Belajar dasar AI"
-        data-issuer="Dicoding Indonesia"
-        data-date="8 Oktober 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif dicoding.png"
-            alt="Belajar dasar AI"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              8 Oktober 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Belajar dasar AI
-            </h3>
-            <p class="text-sm text-gray-400">Dicoding Indonesia</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 7 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif ibm 2.png"
-        data-title="Use Generative AI for Software Development"
-        data-issuer="IBM SkillsBuild"
-        data-date="09 September 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif ibm 2.png"
-            alt="Use Generative AI for Software Development"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              09 September 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Use Generative AI for Software Development
-            </h3>
-            <p class="text-sm text-gray-400">IBM SkillsBuild</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 8 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif ibm 3.png"
-        data-title="IBM Granite Models for Software Development"
-        data-issuer="IBM SkillsBuild"
-        data-date="09 September 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif ibm 3.png"
-            alt="IBM Granite Models for Software Development"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              09 September 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              IBM Granite Models for Software Development
-            </h3>
-            <p class="text-sm text-gray-400">IBM SkillsBuild</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sertifikat 9 -->
-      <div
-        onclick="openCertModal(this)"
-        data-src="/image & icon/sertif ibm 1.png"
-        data-title="Code Generations and Optimization Using IBM Granite"
-        data-issuer="IBM SkillsBuild"
-        data-date="09 September 2025"
-        class="glass rounded-[2rem] p-4 flex flex-col cursor-pointer group hover:border-brand/40 transition-all duration-300"
-      >
-        <div class="relative overflow-hidden rounded-[1.5rem] bg-zinc-950/90 p-2 aspect-[4/3] mb-5 flex items-center justify-center border border-white/5">
-          <img
-            src="/image & icon/sertif ibm 1.png"
-            alt="Code Generations and Optimization Using IBM Granite"
-            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-          >
-        </div>
-        <div class="px-2 pb-2 flex-1 flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20">
-              09 September 2025
-            </span>
-            <h3 class="text-xl font-bold mt-3 mb-1 group-hover:text-brand transition-colors">
-              Code Generations and Optimization Using IBM Granite
-            </h3>
-            <p class="text-sm text-gray-400">IBM SkillsBuild</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- ============================== MODAL SERTIFIKASI ============================== -->
-  <div
-    id="certModal"
-    onclick="if(event.target === this) closeCertModal()"
-    class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4"
-  >
-    <div class="glass rounded-[2rem] max-w-4xl w-full p-5 md:p-7 relative border border-white/15 shadow-2xl">
+  <div id="certModal" onclick="if(event.target === this) closeCertModal()" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass bg-dark/80 rounded-3xl max-w-4xl w-full p-5 md:p-7 relative border border-white/15 shadow-2xl">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span id="certModalDate" class="text-[10px] font-black tracking-widest uppercase text-brand bg-brand/10 px-3 py-1 rounded-full border border-brand/20"></span>
-          <h3 id="certModalTitle" class="text-xl md:text-2xl font-bold text-white mt-2"></h3>
+          <span id="certModalDate" class="tag text-brand bg-brand/10 border-brand/20"></span>
+          <h3 id="certModalTitle" class="text-lg md:text-2xl font-bold text-white mt-3"></h3>
           <p id="certModalIssuer" class="text-sm text-gray-400"></p>
         </div>
-        <button
-          type="button"
-          onclick="closeCertModal()"
-          aria-label="Tutup modal"
-          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-        >
-          ✕
-        </button>
+        <button type="button" onclick="closeCertModal()" aria-label="Tutup modal" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">✕</button>
       </div>
 
       <div class="bg-zinc-950 rounded-2xl p-3 md:p-4 max-h-[72vh] flex items-center justify-center overflow-auto border border-white/10">
-        <img
-          id="certModalImg"
-          src=""
-          alt="Preview Sertifikat"
-          class="max-h-[66vh] w-auto max-w-full object-contain rounded-lg"
-        >
+        <img id="certModalImg" src="" alt="Preview Sertifikat" class="max-h-[66vh] w-auto max-w-full object-contain rounded-lg">
       </div>
     </div>
   </div>
 
   <script>
+    // Membuka/menutup menu navigasi di layar kecil
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Membuka/menutup item pengalaman (akordeon)
     function toggleDropdown(header) {
       const item = header.closest('.experience-item');
       item.classList.toggle('active');
     }
 
+    // Membuka/menutup deskripsi proyek dan memperbarui label tombol
     function toggleReadMore(button) {
       const description = button.previousElementSibling;
       description.classList.toggle('line-clamp-3');
@@ -935,6 +874,7 @@
         : 'Tampilkan lebih sedikit &uarr;';
     }
 
+    // Modal sertifikat
     function openCertModal(card) {
       const modal = document.getElementById('certModal');
       if (!modal) return;
@@ -954,17 +894,12 @@
     function closeCertModal() {
       const modal = document.getElementById('certModal');
       if (!modal) return;
-
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
 
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeCertModal();
-      }
-    });
+    // Modal PPT sains data
     function openPptModal() {
       const modal = document.getElementById('pptModal');
       if (!modal) return;
@@ -981,55 +916,42 @@
       document.body.style.overflow = '';
     }
 
+    // Tombol Escape menutup semua modal
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
+        closeCertModal();
         closePptModal();
       }
     });
-  </script>
 
-</body>
+    // Animasi muncul saat elemen masuk layar
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
 
-  <!-- ============================== KONTAK / FOOTER ============================== -->
-  <footer id="contact" class="px-5 py-32 text-center bg-[radial-gradient(circle_at_bottom,rgba(0,255,136,0.05)_0%,transparent_70%)]">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-4xl md:text-6xl font-extrabold mb-10 tracking-tighter leading-tight">
-        Siap mewujudkan <br>ide menjadi <span class="text-brand">nyata?</span>
-      </h2>
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-      <a href="mailto:nathawidya7@gmail.com" class="inline-flex items-center gap-4 text-xl md:text-2xl font-bold glass px-10 py-5 rounded-full hover:bg-white/5 transition-all group">
-        nathawidya7@gmail.com
-        <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
-      </a>
+    // Menandai link navbar sesuai section yang sedang dilihat
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
 
-      <div class="mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-600 text-[10px] font-bold tracking-widest uppercase">
-        <div>© 2026 Natha Widya Putra Nugraha</div>
-        <div class="flex gap-6">
-          <a href="https://github.com/nathawidya17" class="hover:text-brand transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" class="hover:text-brand transition-colors">LinkedIn</a>
-          <a href="https://www.instagram.com/nathawidya_/" class="hover:text-brand transition-colors">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Membuka/menutup item pengalaman pada akordeon "Perjalanan Saya".
-    function toggleDropdown(header) {
-      const item = header.closest('.experience-item');
-      item.classList.toggle('active');
-    }
-
-    // Membuka/menutup deskripsi proyek dan memperbarui label tombol.
-    function toggleReadMore(button) {
-      const description = button.previousElementSibling;
-      description.classList.toggle('line-clamp-3');
-      button.innerHTML = description.classList.contains('line-clamp-3')
-        ? 'Baca selengkapnya &darr;'
-        : 'Tampilkan lebih sedikit &uarr;';
-    }
+    ['about', 'experience', 'projects', 'certifications'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
   </script>
 
 </body>
