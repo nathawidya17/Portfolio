@@ -26,6 +26,58 @@
   </script>
 
   <style type="text/tailwindcss">
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-70px) scale(0.75) rotate(-15deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(70px) scale(0.75) rotate(15deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes slideInTop {
+      0% { opacity: 0; transform: translateY(-55px) scale(0.75); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes slideInBottom {
+      0% { opacity: 0; transform: translateY(55px) scale(0.75); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+    }
+
+    .decor-left {
+      opacity: 0;
+      animation:
+        slideInLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.1s) forwards,
+        gentleFloat 5s ease-in-out calc(var(--delay, 0.1s) + 0.9s) infinite;
+    }
+    .decor-right {
+      opacity: 0;
+      animation:
+        slideInRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.2s) forwards,
+        gentleFloat 5.5s ease-in-out calc(var(--delay, 0.2s) + 0.9s) infinite;
+    }
+    .decor-top {
+      opacity: 0;
+      animation:
+        slideInTop 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.25s) forwards,
+        gentleFloat 4.8s ease-in-out calc(var(--delay, 0.25s) + 0.9s) infinite;
+    }
+    .decor-bottom {
+      opacity: 0;
+      animation:
+        slideInBottom 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.3s) forwards,
+        gentleFloat 5.2s ease-in-out calc(var(--delay, 0.3s) + 0.9s) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .decor-left, .decor-right, .decor-top, .decor-bottom {
+        opacity: 1 !important;
+        animation: none !important;
+      }
+    }
     @layer components {
       /* Label kecil di atas judul section */
       .eyebrow {
@@ -156,6 +208,7 @@
 
       <ul class="hidden md:flex items-center gap-7 text-[11px] font-bold tracking-widest uppercase text-gray-400">
         <li><a href="#about" class="nav-link hover:text-brand transition-colors">Tentang</a></li>
+        <li><a href="#education" class="nav-link hover:text-brand transition-colors">Pendidikan</a></li>
         <li><a href="#experience" class="nav-link hover:text-brand transition-colors">Pengalaman</a></li>
         <li><a href="#projects" class="nav-link hover:text-brand transition-colors">Proyek</a></li>
         <li><a href="#certifications" class="nav-link hover:text-brand transition-colors">Sertifikasi</a></li>
@@ -178,94 +231,104 @@
     <div id="mobileMenu" class="hidden md:hidden glass bg-dark/90 rounded-3xl mt-2 p-3 shadow-2xl">
       <ul class="flex flex-col text-xs font-bold tracking-widest uppercase text-gray-300">
         <li><a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Tentang</a></li>
+        <li><a href="#education" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Hubungi</a></li>
         <li><a href="#experience" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Pengalaman</a></li>
         <li><a href="#projects" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Proyek</a></li>
         <li><a href="#certifications" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-white/5 hover:text-brand">Sertifikasi</a></li>
       </ul>
     </div>
   </nav>
+  
+<!-- ============================== HERO / TENTANG SAYA (FULL 1 SCREEN) ============================== -->
+  <main id="about" class="relative min-h-screen flex items-center justify-center pt-20 md:pt-24 pb-12 px-5 overflow-x-clip scroll-mt-24">
 
-  <!-- ============================== HERO / TENTANG SAYA ============================== -->
-  <main class="relative flex flex-col items-center pt-32 md:pt-40 pb-16 px-5 overflow-hidden">
-
-    <!-- Efek cahaya & grid latar belakang -->
-    <div class="absolute inset-0 -z-10 pointer-events-none">
+    <!-- Efek cahaya, grid & elemen dekoratif latar belakang -->
+    <div class="absolute inset-0 -z-10 pointer-events-none select-none overflow-hidden">
       <div class="absolute inset-0 grid-bg"></div>
-      <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand/10 blur-[120px] rounded-full"></div>
-      <div class="absolute bottom-[10%] right-[-10%] w-[30%] h-[30%] bg-blue-500/10 blur-[120px] rounded-full"></div>
+      <div class="absolute top-[-10%] left-[-10%] w-[45%] h-[45%] bg-brand/15 blur-[120px] rounded-full"></div>
+
+      <!-- 1. Kiri atas: 4-point star -->
+      <svg style="--rot: 12deg; --delay: 0.1s;" class="decor-left hidden sm:block absolute top-20 left-[2%] md:left-[3.5%] w-14 h-14 md:w-16 md:h-16 text-brand/80 drop-shadow-[0_0_20px_rgba(0,255,136,0.75)]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+      </svg>
+
+      <!-- 2. Kiri bawah: bunga 4 kelopak -->
+      <svg style="--rot: 22deg; --delay: 0.25s;" class="decor-left hidden md:block absolute bottom-8 left-[2%] lg:left-[3%] w-20 h-20 lg:w-24 lg:h-24 text-brand/40 drop-shadow-[0_0_22px_rgba(0,255,136,0.5)]" viewBox="0 0 100 100" fill="currentColor">
+        <circle cx="50" cy="24" r="18" />
+        <circle cx="76" cy="50" r="18" />
+        <circle cx="50" cy="76" r="18" />
+        <circle cx="24" cy="50" r="18" />
+        <circle cx="50" cy="50" r="11" class="fill-brand/95" />
+      </svg>
+
+      <!-- 3. Kanan tengah-atas: starburst / asterisk besar -->
+      <svg style="--rot: 18deg; --delay: 0.16s;" class="decor-right hidden sm:block absolute top-[32%] right-[2%] md:right-[3.5%] w-16 h-16 md:w-20 md:h-20 text-brand/80 drop-shadow-[0_0_22px_rgba(0,255,136,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M12 2.5V21.5M3.8 7.2L20.2 16.8M20.2 7.2L3.8 16.8" />
+      </svg>
+
+      <!-- 4. Kanan bawah: cincin orbit + sparkle -->
+      <svg style="--rot: 0deg; --delay: 0.3s;" class="decor-right hidden md:block absolute bottom-6 right-[3%] lg:right-[4.5%] w-20 h-20 lg:w-24 lg:h-24 text-brand/50 drop-shadow-[0_0_20px_rgba(0,255,136,0.55)]" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" />
+        <path d="M32 15L35.8 28.2L49 32L35.8 35.8L32 49L28.2 35.8L15 32L28.2 28.2L32 15Z" class="fill-brand/90" />
+      </svg>
+
+      <!-- Gradasi memudar ke bawah agar menyatu mulus ke section berikutnya -->
+      <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-[#0a0f0d]"></div>
     </div>
 
-    <div class="max-w-6xl w-full mx-auto">
+    <div class="max-w-6xl w-full mx-auto reveal">
 
-      <!-- Nama / judul -->
-      <div class="text-center mb-14 reveal">
-        <span class="inline-flex items-center gap-2 border border-brand/40 bg-brand/5 text-brand px-5 py-1.5 rounded-full text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
-          Natha Widya Putra Nugraha
-        </span>
+      <div class="relative rounded-[2.25rem] p-[1px] bg-gradient-to-b from-white/15 via-white/5 to-transparent">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-brand to-transparent opacity-80"></div>
+        <div class="glass bg-dark/75 rounded-[2.2rem] p-4 sm:p-5 md:p-6 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand/[0.06] blur-[90px] rounded-full pointer-events-none"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-7 items-stretch relative z-10">
+            <div class="lg:col-span-4 relative group rounded-[1.6rem] overflow-hidden border border-white/10 min-h-[260px] lg:min-h-[380px] flex flex-col justify-between">
+              <img src="natha.jpg" alt="Natha Widya" class="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#070b09] via-[#070b09]/20 to-black/30"></div>
+            </div>
+            <div class="lg:col-span-8 flex flex-col justify-between gap-3.5 py-0.5">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand/[0.08] border border-brand/25">
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-brand">Natha Widya Putra Nugraha</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.05] text-white mt-2.5">
+                  Website <span class="text-gradient">Developer</span>
+                </h1>
+              </div>
 
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.05] mt-6">
-          Website <span class="text-gradient">Developer</span>
-        </h1>
+              <div class="p-4 md:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="eyebrow">Tentang Saya</span>
+                  <span class="text-[11px] font-mono text-gray-500">PROFIL</span>
+                </div>
+                <div class="space-y-2 text-gray-300/90 leading-relaxed text-[13.5px] md:text-[14px]">
+                  <p>
+                    Saya adalah mahasiswa Teknik Informatika di <span class="text-brand font-semibold">Universitas Komputer Indonesia</span> dengan minat yang terus berkembang di bidang pengembangan web. Saya senang mengubah ide menjadi antarmuka yang bersih, ramah pengguna, dan menghidupkan desain dengan teknologi web modern.
+                  </p>
+                  <p>
+                    Saya berpengalaman menggunakan <span class="text-white font-medium">JavaScript, TypeScript, dan PHP</span>, serta aktif mengerjakan proyek dengan kerangka kerja seperti <span class="text-white font-medium">Next.js, Node.js, dan CodeIgniter</span>. Saat ini, saya berfokus mempertajam keahlian dan membangun produk digital yang tidak hanya menarik secara visual tetapi juga nyaman digunakan.
+                  </p>
+                </div>
+              </div>
 
-        <!-- Ikon Media Sosial -->
-        <div class="flex justify-center items-center gap-3 mt-8">
-          <!-- GitHub -->
-          <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
-
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 glass rounded-full flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <div id="about" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch scroll-mt-28 reveal">
-
-        <!-- Kartu foto profil -->
-        <div class="md:col-span-4 glass rounded-3xl p-3 flex flex-col relative group overflow-hidden">
-          <div class="relative h-full overflow-hidden rounded-[1.25rem] aspect-square md:aspect-auto">
-            <img src="natha.jpg" alt="Natha" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent opacity-60"></div>
-          </div>
-        </div>
-
-        <!-- Kartu teks tentang saya -->
-        <div class="md:col-span-8 glass rounded-3xl p-7 md:p-10 flex flex-col justify-center relative overflow-hidden">
-          <!-- Ikon dekoratif latar belakang -->
-          <div class="absolute -top-10 -right-10 text-brand/5 rotate-12 pointer-events-none">
-            <svg width="240" height="240" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.154c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-            </svg>
-          </div>
-
-          <div class="relative z-10">
-            <span class="eyebrow">Profil</span>
-            <h2 class="section-title mb-6">Tentang Saya</h2>
-
-            <div class="space-y-4 text-gray-400 leading-relaxed text-base md:text-[17px]">
-              <p>
-                Saya adalah mahasiswa Teknik Informatika di <span class="text-brand font-semibold">Universitas Komputer Indonesia</span> dengan minat yang terus berkembang di bidang pengembangan web. Saya senang mengubah ide menjadi antarmuka yang bersih, ramah pengguna, dan menghidupkan desain dengan teknologi web modern.
-              </p>
-              <p>
-                Saya berpengalaman menggunakan JavaScript, TypeScript, dan PHP, serta aktif mengerjakan proyek dengan kerangka kerja seperti Next.js, Node.js, dan CodeIgniter. Saya gemar mengeksplorasi teknologi baru, meningkatkan kualitas kode, dan membangun antarmuka yang tidak hanya menarik secara visual tetapi juga nyaman digunakan.
-              </p>
-              <p>
-                Saat ini, saya berfokus mempertajam keahlian, memperluas portofolio, dan mempersiapkan diri untuk berkarier di industri pengembangan web. Saya selalu antusias untuk belajar, berkolaborasi, dan menghadapi tantangan baru yang mendorong pertumbuhan teknis maupun kreatif.
-              </p>
+              <div class="flex items-center gap-2">
+                <a href="https://www.linkedin.com/in/natha-widya-putra-nugraha-9927412b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-400 hover:text-dark hover:bg-brand hover:border-brand hover:shadow-[0_0_15px_rgba(0,255,136,0.4)] transition-all duration-300">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                </a>
+                <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-400 hover:text-dark hover:bg-brand hover:border-brand hover:shadow-[0_0_15px_rgba(0,255,136,0.4)] transition-all duration-300">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-400 hover:text-dark hover:bg-brand hover:border-brand hover:shadow-[0_0_15px_rgba(0,255,136,0.4)] transition-all duration-300">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -273,25 +336,65 @@
     </div>
   </main>
 
-  <!-- ============================== PENDIDIKAN ============================== -->
-  <section id="education" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
-    <div class="mb-12 reveal">
-      <span class="eyebrow">Akademik</span>
-      <h2 class="section-title">Pendidikan</h2>
+  <!-- ============================== PENDIDIKAN (FULL WIDTH FLUTED GLASS) ============================== -->
+  <section id="education" class="relative max-w-6xl mx-auto px-5 py-16 md:py-20 scroll-mt-24">
+
+    <!-- Background Fluted Glass Full Lebar Layar -->
+    <div id="eduFlutedBg" class="pointer-events-none select-none overflow-hidden" style="position: absolute; top: -60px; bottom: -20px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -10; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 82%, transparent 100%);">
+
+      <!-- Cahaya hijau neon utama yang mengikuti kursor -->
+      <div id="eduLightBlob" class="absolute w-[560px] h-[280px] rounded-full blur-[95px] transition-transform duration-300 ease-out" style="top: 52%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(0,255,136,0.25) 0%, rgba(0,255,136,0.07) 55%, transparent 75%);"></div>
+
+      <!-- Cahaya lembut kiri & kanan agar merata ke tepi layar -->
+      <div class="hidden md:block absolute left-[8%] top-1/2 -translate-y-1/2 w-80 h-64 rounded-full blur-[110px]" style="background: rgba(0, 255, 136, 0.08);"></div>
+      <div class="hidden md:block absolute right-[8%] top-1/2 -translate-y-1/2 w-80 h-64 rounded-full blur-[110px]" style="background: rgba(0, 255, 136, 0.09);"></div>
+
+      <!-- Lensa bergaris vertikal penuh (Fluted Glass ridges) -->
+      <div class="absolute inset-0" style="
+        background-image:
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.055) 0px,
+            rgba(255, 255, 255, 0.014) 3px,
+            rgba(0, 255, 136, 0.045) 6px,
+            rgba(10, 15, 13, 0.45) 9px,
+            rgba(10, 15, 13, 0.16) 14px
+          );
+      "></div>
+
+      <!-- Pantulan cahaya diagonal tipis di atas garis lensa -->
+      <div class="absolute inset-0" style="
+        background: linear-gradient(
+          105deg,
+          transparent 15%,
+          rgba(0, 255, 136, 0.05) 45%,
+          rgba(255, 255, 255, 0.035) 52%,
+          transparent 80%
+        );
+      "></div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="mb-12 reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative z-10">
+      <div>
+        <span class="eyebrow">Akademik</span>
+        <h2 class="section-title">Pendidikan</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative z-10">
 
       <!-- 1. Universitas Komputer Indonesia -->
-      <div class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
-        <div>
+      <div class="glass rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden border border-white/[0.08] hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
+        <span class="absolute top-0 inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-brand/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+
+        <div class="relative z-10">
           <div class="flex items-center gap-4 mb-6">
-            <div class="logo-box">
+            <div class="logo-box ring-1 ring-black/5 group-hover:ring-brand/50 transition-all">
               <img src="/image & icon/logo unikom.png" alt="Logo Universitas Komputer Indonesia" class="w-full h-full object-contain rounded-xl">
             </div>
             <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
               <span class="tag text-brand bg-brand/10 border-brand/20">S1 · Teknik Informatika</span>
-              <span class="text-xs font-semibold text-gray-400">2022 – 2026</span>
+              <span class="text-xs font-mono font-semibold text-gray-400">2022 – 2026</span>
             </div>
           </div>
 
@@ -301,22 +404,24 @@
           <p class="text-gray-400 text-sm">Jurusan Informatika</p>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-white/5 flex items-center justify-between">
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
           <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Indeks Prestasi Kumulatif</span>
           <span class="text-lg font-extrabold text-white">3.60 <span class="text-xs font-semibold text-brand">/ 4.00</span></span>
         </div>
       </div>
 
       <!-- 2. SMAN 11 Garut -->
-      <div class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
-        <div>
+      <div class="glass rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden border border-white/[0.08] hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 group reveal">
+        <span class="absolute top-0 inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-brand/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+
+        <div class="relative z-10">
           <div class="flex items-center gap-4 mb-6">
-            <div class="logo-box">
+            <div class="logo-box ring-1 ring-black/5 group-hover:ring-brand/50 transition-all">
               <img src="/image & icon/logo 11.jpeg" alt="Logo SMAN 11 Garut" class="w-full h-full object-contain rounded-xl">
             </div>
             <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
               <span class="tag text-brand bg-brand/10 border-brand/20">Matematika dan IPA</span>
-              <span class="text-xs font-semibold text-gray-400">2019 – 2022</span>
+              <span class="text-xs font-mono font-semibold text-gray-400">2019 – 2022</span>
             </div>
           </div>
 
@@ -326,26 +431,68 @@
           <p class="text-gray-400 text-sm">Matematika dan Ilmu Pengetahuan Alam (MIPA)</p>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-white/5 flex items-center justify-between">
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
           <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Nilai Rata-Rata</span>
           <span class="text-lg font-extrabold text-white">89.5</span>
         </div>
       </div>
 
     </div>
+
+    <script>
+      (function () {
+        const bg = document.getElementById('eduFlutedBg');
+        const blob = document.getElementById('eduLightBlob');
+        if (!bg || !blob) return;
+
+        bg.parentElement.addEventListener('pointermove', (e) => {
+          const rect = bg.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          blob.style.left = `${x}px`;
+          blob.style.top = `${y}px`;
+          blob.style.transform = 'translate(-50%, -50%)';
+        });
+
+        bg.parentElement.addEventListener('pointerleave', () => {
+          blob.style.left = '50%';
+          blob.style.top = '52%';
+          blob.style.transform = 'translate(-50%, -50%)';
+        });
+      })();
+    </script>
   </section>
 
-  <!-- ============================== PENGALAMAN ============================== -->
-  <section id="experience" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
-    <div class="mb-12 reveal">
-      <span class="eyebrow">Karier</span>
-      <h2 class="section-title">Pengalaman Kerja</h2>
+  <!-- ============================== PENGALAMAN (VERTICAL TIMELINE + GLOW) ============================== -->
+  <section id="experience" class="relative max-w-6xl mx-auto px-5 py-16 md:py-20 scroll-mt-24">
+
+    <!-- Efek cahaya ambient & garis timeline vertikal halus -->
+    <div class="pointer-events-none select-none overflow-hidden" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -10; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);">
+      <!-- Glow hijau lembut di sisi kiri atas & kanan bawah -->
+      <div class="hidden md:block absolute -left-28 top-24 w-[420px] h-[320px] rounded-full blur-[130px]" style="background: rgba(0, 255, 136, 0.09);"></div>
+      <div class="hidden md:block absolute -right-28 bottom-16 w-[440px] h-[340px] rounded-full blur-[135px]" style="background: rgba(0, 255, 136, 0.08);"></div>
     </div>
 
-    <div class="space-y-4">
+    <div class="mb-12 reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative z-10">
+      <div>
+        <span class="eyebrow">Karier</span>
+        <h2 class="section-title">Pengalaman Kerja</h2>
+      </div>
+      <span class="text-xs font-mono tracking-widest uppercase text-gray-500">2025 — SEKARANG</span>
+    </div>
+
+    <!-- Container dengan garis jalur karier vertikal di sisi kiri -->
+    <div class="relative pl-6 sm:pl-9 space-y-4 z-10">
+      <!-- Garis penghubung vertikal -->
+      <span aria-hidden="true" class="absolute left-2 sm:left-3 top-6 bottom-6 w-[1.5px] bg-gradient-to-b from-brand/70 via-brand/25 to-white/10"></span>
 
       <!-- 1. PT Walden Global Services -->
-      <div class="experience-item active glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+      <div class="experience-item active glass rounded-3xl overflow-hidden border border-white/[0.08] hover:border-brand/35 transition-all duration-300 relative reveal">
+        <!-- Node titik menyala di jalur kiri -->
+        <span aria-hidden="true" class="hidden sm:flex items-center justify-center w-3.5 h-3.5 rounded-full bg-dark border border-brand shadow-[0_0_12px_rgba(0,255,136,0.75)] absolute -left-[2.15rem] top-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+        </span>
+
         <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
           <div class="flex items-center gap-4 md:gap-5 min-w-0">
             <div class="logo-box">
@@ -383,7 +530,11 @@
       </div>
 
       <!-- 2. Client Project MA Persis Kudang -->
-      <div class="experience-item glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+      <div class="experience-item glass rounded-3xl overflow-hidden border border-white/[0.08] hover:border-brand/35 transition-all duration-300 relative reveal">
+        <span aria-hidden="true" class="hidden sm:flex items-center justify-center w-3 h-3 rounded-full bg-dark border border-brand/60 absolute -left-[2.05rem] top-8">
+          <span class="w-1 h-1 rounded-full bg-brand/80"></span>
+        </span>
+
         <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
           <div class="flex items-center gap-4 md:gap-5 min-w-0">
             <div class="logo-box">
@@ -419,7 +570,11 @@
       </div>
 
       <!-- 3. PT Danamas Insan Kreasi Andalan -->
-      <div class="experience-item glass rounded-3xl overflow-hidden transition-colors duration-500 reveal">
+      <div class="experience-item glass rounded-3xl overflow-hidden border border-white/[0.08] hover:border-brand/35 transition-all duration-300 relative reveal">
+        <span aria-hidden="true" class="hidden sm:flex items-center justify-center w-3 h-3 rounded-full bg-dark border border-brand/60 absolute -left-[2.05rem] top-8">
+          <span class="w-1 h-1 rounded-full bg-brand/80"></span>
+        </span>
+
         <button type="button" class="w-full text-left flex items-center justify-between gap-4 p-6 md:p-7 cursor-pointer hover:bg-white/[0.02] transition-colors" onclick="toggleDropdown(this)">
           <div class="flex items-center gap-4 md:gap-5 min-w-0">
             <div class="logo-box">
@@ -458,15 +613,23 @@
     </div>
   </section>
 
-  <!-- ============================== PROYEK ============================== -->
-  <section id="projects" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
-    <div class="mb-12 reveal">
+
+<!-- ============================== PROYEK WEBSITE (CONTOUR WAVE LINES) ============================== -->
+  <section id="projects" class="relative max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+
+    <!-- Background garis kontur / gelombang organik bernuansa hijau neon (#00ff88) -->
+    <div class="pointer-events-none select-none overflow-hidden" style="position: absolute; top: -40px; bottom: -30px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -10; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 84%, transparent 100%);">
+      <canvas id="projContourCanvas" class="w-full h-full"></canvas>
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(10, 15, 13, 0.76) 0%, rgba(10, 15, 13, 0.32) 68%, transparent 100%);"></div>
+    </div>
+
+    <div class="mb-12 reveal relative z-10">
       <span class="eyebrow">Portofolio</span>
       <h2 class="section-title">Proyek Website</h2>
       <p class="section-desc">Beberapa aplikasi web yang pernah saya kembangkan, dari proyek klien hingga proyek mandiri.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 relative z-10">
 
       <!-- 1. CustomApp 3D Furniture -->
       <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
@@ -572,15 +735,22 @@
     </div>
   </section>
 
-  <!-- ============================== PROYEK SAINS DATA ============================== -->
-  <section id="data-science" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
-    <div class="mb-12 reveal">
+  <!-- ============================== PROYEK SAINS DATA (CONTOUR WAVE LINES) ============================== -->
+  <section id="data-science" class="relative max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+
+    <!-- Background garis kontur / gelombang organik bernuansa hijau neon (#00ff88) yang seragam dengan Proyek Website -->
+    <div class="pointer-events-none select-none overflow-hidden" style="position: absolute; top: -40px; bottom: -30px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -10; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 82%, transparent 100%);">
+      <canvas id="dsContourCanvas" class="w-full h-full"></canvas>
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(10, 15, 13, 0.76) 0%, rgba(10, 15, 13, 0.32) 68%, transparent 100%);"></div>
+    </div>
+
+    <div class="mb-12 reveal relative z-10">
       <span class="eyebrow">Analitik</span>
       <h2 class="section-title">Proyek Sains Data</h2>
       <p class="section-desc">Eksplorasi data, pemodelan prediktif, dan visualisasi analitik.</p>
     </div>
 
-    <div id="dataScienceProjects" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+    <div id="dataScienceProjects" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 relative z-10">
 
       <!-- 1. Prediksi Hasil Produksi Padi di India -->
       <article class="glass rounded-3xl p-3 flex flex-col group hover:border-brand/30 transition-all duration-300 reveal">
@@ -618,15 +788,105 @@
     </div>
   </section>
 
-  <!-- ============================== SERTIFIKASI ============================== -->
-  <section id="certifications" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
-    <div class="mb-12 reveal">
+  <script>
+    (function () {
+      const canvases = [
+        { id: 'projContourCanvas', offset: 0 },
+        { id: 'dsContourCanvas', offset: 1.6 }
+      ].map(cfg => {
+        const el = document.getElementById(cfg.id);
+        return el ? { el, ctx: el.getContext('2d'), offset: cfg.offset, width: 0, height: 0, dpr: 1 } : null;
+      }).filter(Boolean);
+
+      if (!canvases.length) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let phase = 0;
+
+      function resizeAll() {
+        canvases.forEach(item => {
+          const rect = item.el.parentElement.getBoundingClientRect();
+          item.dpr = Math.min(window.devicePixelRatio || 1, 2);
+          item.width = rect.width;
+          item.height = rect.height;
+          item.el.width = item.width * item.dpr;
+          item.el.height = item.height * item.dpr;
+          item.ctx.setTransform(item.dpr, 0, 0, item.dpr, 0, 0);
+        });
+      }
+
+      function drawAll() {
+        const bandCount = 34;
+        const stepX = 14;
+
+        canvases.forEach(item => {
+          const { ctx, width, height, offset } = item;
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < bandCount; i++) {
+            const t = i / (bandCount - 1);
+            const baseY = height * (0.06 + t * 0.88);
+            const p = phase + offset;
+
+            ctx.beginPath();
+            for (let x = 0; x <= width + stepX; x += stepX) {
+              const nx = x / Math.max(width, 1);
+              const wave1 = Math.sin(nx * 5.2 + t * 4.5 + p) * 34;
+              const wave2 = Math.cos(nx * 9.5 - t * 6.2 - p * 0.7) * 16;
+              const ridge = Math.sin(nx * 2.8 + Math.sin(t * 7 + nx * 4) * 1.4) * 28;
+              const y = baseY + wave1 + wave2 + ridge;
+
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+
+            const pulse = Math.sin(t * Math.PI * 3 + p * 1.4) * 0.5 + 0.5;
+            const alpha = 0.06 + pulse * 0.14;
+            ctx.strokeStyle = i % 3 === 0
+              ? `rgba(0, 255, 136, ${(alpha * 1.25).toFixed(3)})`
+              : `rgba(16, 185, 129, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = i % 4 === 0 ? 1.35 : 0.9;
+            ctx.stroke();
+          }
+        });
+
+        if (!reducedMotion) {
+          phase += 0.008;
+          requestAnimationFrame(drawAll);
+        }
+      }
+
+      resizeAll();
+      drawAll();
+      window.addEventListener('resize', () => {
+        resizeAll();
+        if (reducedMotion) drawAll();
+      });
+    })();
+  </script>
+
+<!-- ============================== SERTIFIKASI (VISIBLE GLOW ACCENT) ============================== -->
+  <section id="certifications" class="relative max-w-6xl mx-auto px-5 py-20 scroll-mt-24">
+
+    <!-- Background cahaya hijau neon yang lebih terlihat & memudar mulus ke atas/bawah -->
+    <div class="pointer-events-none select-none overflow-hidden" style="position: absolute; top: -30px; bottom: -20px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -10; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 14%, black 26%, black 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 14%, black 26%, black 84%, transparent 100%);">
+      <!-- Glow kiri atas & kanan tengah -->
+      <div class="hidden md:block absolute -left-16 top-16 w-[420px] h-[340px] rounded-full blur-[105px]" style="background: rgba(0, 255, 136, 0.16);"></div>
+      <div class="hidden md:block absolute -right-16 top-[45%] w-[420px] h-[340px] rounded-full blur-[105px]" style="background: rgba(0, 255, 136, 0.15);"></div>
+      <!-- Glow bawah tengah -->
+      <div class="hidden md:block absolute left-1/2 -translate-x-1/2 bottom-10 w-[560px] h-[240px] rounded-full blur-[110px]" style="background: rgba(0, 255, 136, 0.12);"></div>
+
+      <!-- Garis aksen vertikal tipis di pinggir kiri & kanan -->
+      <div class="hidden xl:block absolute left-10 top-24 bottom-24 w-[1px]" style="background: linear-gradient(to bottom, transparent, rgba(0, 255, 136, 0.28) 30%, rgba(0, 255, 136, 0.28) 70%, transparent);"></div>
+      <div class="hidden xl:block absolute right-10 top-24 bottom-24 w-[1px]" style="background: linear-gradient(to bottom, transparent, rgba(0, 255, 136, 0.28) 30%, rgba(0, 255, 136, 0.28) 70%, transparent);"></div>
+    </div>
+
+    <div class="mb-12 reveal relative z-10">
       <span class="eyebrow">Pencapaian</span>
       <h2 class="section-title">Sertifikasi</h2>
       <p class="section-desc">Sertifikat kompetensi, pelatihan, dan pencapaian teknis. Klik sertifikat untuk melihat ukuran penuh.</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 relative z-10">
 
       <!-- Sertifikat 1 -->
       <div onclick="openCertModal(this)" data-src="/image & icon/sertif cisco.png" data-title="Introduction to Networks" data-issuer="Cisco Networking Academy" data-date="Februari 2024"
@@ -748,23 +1008,48 @@
     </div>
   </section>
 
-  <!-- ============================== KONTAK / FOOTER ============================== -->
-  <footer id="contact" class="px-5 pt-28 pb-10 text-center bg-[radial-gradient(circle_at_bottom,rgba(0,255,136,0.06)_0%,transparent_70%)]">
-    <div class="max-w-3xl mx-auto reveal">
+<!-- ============================== KONTAK / FOOTER (CLOSING SIGNATURE) ============================== -->
+  <footer id="contact" class="relative px-5 pt-28 pb-10 text-center overflow-hidden" style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 12%, black 24%, black 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 12%, black 24%, black 100%);">
+
+    <!-- Grid kotak-kotak halus & cahaya radial hijau neon penutup -->
+    <div class="pointer-events-none select-none overflow-hidden" style="position: absolute; inset: 0; z-index: -10;">
+      <div class="absolute inset-0" style="
+        background-image:
+          linear-gradient(to right, rgba(0, 255, 136, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 255, 136, 0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+      "></div>
+
+      <!-- Radial glow utama di bawah tengah -->
+      <div class="absolute inset-x-0 bottom-0 h-[380px]" style="background: radial-gradient(ellipse 75% 70% at 50% 100%, rgba(0, 255, 136, 0.16) 0%, rgba(0, 255, 136, 0.05) 50%, transparent 80%);"></div>
+
+      <!-- Elemen dekoratif 4-point star & sparkle hijau neon di sisi kiri-kanan -->
+      <svg class="hidden md:block absolute left-[6%] lg:left-[10%] top-28 w-12 h-12 text-brand/60 drop-shadow-[0_0_16px_rgba(0,255,136,0.55)]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+      </svg>
+      <svg class="hidden md:block absolute right-[6%] lg:right-[10%] top-32 w-9 h-9 text-brand/50 drop-shadow-[0_0_14px_rgba(0,255,136,0.45)]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+      </svg>
+    </div>
+
+    <div class="max-w-3xl mx-auto reveal relative z-10">
       <span class="eyebrow justify-center">Kontak</span>
       <h2 class="text-4xl md:text-6xl font-extrabold mt-4 mb-10 tracking-tighter leading-tight">
         Siap mewujudkan <br>ide menjadi <span class="text-brand">nyata?</span>
       </h2>
 
-      <a href="mailto:nathawidya7@gmail.com" class="inline-flex items-center gap-3 md:gap-4 text-lg md:text-2xl font-bold glass px-7 md:px-10 py-4 md:py-5 rounded-full hover:bg-white/5 hover:border-brand/40 transition-all group">
-        nathawidya7@gmail.com
-        <svg class="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-2 transition-transform text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
-      </a>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="mailto:nathawidya7@gmail.com" class="inline-flex items-center gap-3 md:gap-4 text-base sm:text-lg md:text-2xl font-bold glass px-7 md:px-9 py-4 md:py-5 rounded-full hover:bg-white/5 hover:border-brand/40 transition-all group">
+          nathawidya7@gmail.com
+          <svg class="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-2 transition-transform text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+      </div>
     </div>
 
-    <div class="max-w-6xl mx-auto mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-[10px] font-bold tracking-widest uppercase">
+    <div class="max-w-6xl mx-auto mt-24 pt-8  flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-[10px] font-bold tracking-widest uppercase relative z-10">
       <div>© 2026 Natha Widya Putra Nugraha</div>
       <div class="flex gap-6">
         <a href="https://github.com/nathawidya17" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">GitHub</a>
@@ -772,6 +1057,22 @@
         <a href="https://www.instagram.com/nathawidya_/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">Instagram</a>
       </div>
     </div>
+
+    <script>
+      function copyPortfolioEmail() {
+        const email = 'nathawidya7@gmail.com';
+        const label = document.getElementById('copyEmailLabel');
+        if (!label) return;
+
+        navigator.clipboard?.writeText(email).then(() => {
+          const prev = label.textContent;
+          label.textContent = 'Tersalin!';
+          setTimeout(() => { label.textContent = prev; }, 1800);
+        }).catch(() => {
+          label.textContent = email;
+        });
+      }
+    </script>
   </footer>
 
   <!-- ============================== MODAL PPT SAINS DATA ============================== -->
